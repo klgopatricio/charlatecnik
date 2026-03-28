@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CharlaТécnik v2 — El staff que todo jugador merece</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#07090d;--s1:#0c0f16;--s2:#111520;--s3:#161b28;
+  --border:#1c2230;--border2:#232b3a;
+  --text:#dde3ef;--muted:#4e5a70;--muted2:#8592a8;
+  --accent:#00e676;--accent-d:#00c853;
+  --yellow:#ffca28;--red:#ff5252;--orange:#ff9100;
+  --blue:#4fc3f7;--purple:#b39ddb;--teal:#4dd0e1;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+html,body{
+  background:var(--bg);color:var(--text);
+  font-family:'DM Sans',sans-serif;font-weight:400;
+  min-height:100vh;-webkit-tap-highlight-color:transparent;
+}
+body{padding:0;}
+
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp 0.35s ease;}
+
+.wrap{max-width:520px;margin:0 auto;padding:0 1rem;}
+
+/* CHIPS */
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0.5rem 1rem;border-radius:99px;
+  border:1px solid var(--border2);color:var(--muted2);
+  font-family:'DM Sans',sans-serif;font-size:0.88rem;
+  cursor:pointer;min-height:44px;transition:all 0.15s ease;
+  background:transparent;user-select:none;
+}
+.chip:hover{border-color:var(--muted);color:var(--text);}
+.chip.active-accent{border-color:var(--accent);background:rgba(0,230,118,0.1);color:var(--accent);}
+.chip.active-yellow{border-color:var(--yellow);background:rgba(255,202,40,0.1);color:var(--yellow);}
+.chip.active-orange{border-color:var(--orange);background:rgba(255,145,0,0.1);color:var(--orange);}
+.chip.active-red{border-color:var(--red);background:rgba(255,82,82,0.1);color:var(--red);}
+.chip.active-blue{border-color:var(--blue);background:rgba(79,195,247,0.1);color:var(--blue);}
+.chip.active-purple{border-color:var(--purple);background:rgba(179,157,219,0.1);color:var(--purple);}
+.chip.active-teal{border-color:var(--teal);background:rgba(77,208,225,0.1);color:var(--teal);}
+.chip.active{border-color:var(--accent);background:rgba(0,230,118,0.1);color:var(--accent);}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.25rem;}
+
+/* TOGGLE BTN */
+.toggle-row{display:flex;gap:0.5rem;background:var(--s2);border-radius:8px;padding:4px;}
+.toggle-btn{
+  flex:1;padding:0.65rem;border-radius:6px;
+  border:none;background:transparent;color:var(--muted2);
+  font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;
+  letter-spacing:0.04em;cursor:pointer;min-height:44px;
+  transition:all 0.15s ease;
+}
+.toggle-btn.active{background:var(--s3);color:var(--text);border:1px solid var(--border2);}
+
+/* BUTTONS */
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:48px;padding:0.85rem;
+  background:var(--accent);color:#07090d;
+  border:none;border-radius:8px;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:1rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.15s ease;
+}
+.btn-primary:hover{background:var(--accent-d);}
+.btn-secondary{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:44px;padding:0.75rem;
+  background:transparent;border:1px solid var(--border2);color:var(--muted2);
+  border-radius:8px;font-family:'Oswald',sans-serif;font-size:0.9rem;
+  letter-spacing:0.04em;cursor:pointer;transition:all 0.15s ease;
+}
+.btn-secondary:hover{border-color:var(--muted);color:var(--text);}
+.btn-wa{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:48px;padding:0.85rem;
+  background:#25d366;color:#fff;border:none;border-radius:8px;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:0.95rem;
+  letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;
+}
+
+/* CARD SELECT */
+.card-select{
+  background:var(--s2);border:1px solid var(--border2);
+  border-radius:14px;cursor:pointer;padding:1rem;
+  transition:all 0.15s ease;margin-bottom:0.5rem;
+}
+.card-select:hover{transform:translateY(-2px);border-color:var(--muted);}
+.card-select.active{border-color:var(--accent);background:rgba(0,230,118,0.05);}
+
+/* FORM INPUTS */
+.form-group{margin-bottom:1.25rem;}
+.form-label{
+  display:block;font-family:'Oswald',sans-serif;font-size:0.8rem;
+  font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted2);margin-bottom:0.5rem;
+}
+.form-input{
+  width:100%;padding:0.8rem 1rem;background:var(--s2);
+  border:1px solid var(--border2);border-radius:8px;
+  color:var(--text);font-family:'DM Sans',sans-serif;font-size:1rem;
+  min-height:48px;outline:none;transition:border-color 0.15s ease;
+}
+.form-input:focus{border-color:var(--accent);}
+.form-input::placeholder{color:var(--muted);}
+textarea.form-input{resize:vertical;min-height:80px;}
+
+/* FORM ERROR */
+.form-error{font-size:0.78rem;color:var(--red);display:none;margin-top:0.3rem;}
+.form-error.visible{display:block;}
+
+/* SECTION LABELS */
+.section-step{
+  font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:0.25rem;
+}
+.section-title{
+  font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:600;
+  color:var(--text);margin-bottom:0.25rem;
+}
+.section-sub{
+  font-size:0.85rem;color:var(--muted2);margin-bottom:1.5rem;
+}
+
+/* PROGRESS BAR */
+.progress-wrap{margin-bottom:1.5rem;}
+.progress-bar{height:3px;background:var(--border2);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width 0.3s ease;}
+
+/* NAV ROW */
+.nav-row{display:flex;gap:0.5rem;padding:1rem 0 2rem;}
+.nav-row .btn-back{
+  min-width:52px;padding:0.75rem;background:transparent;
+  border:1px solid var(--border2);border-radius:8px;
+  color:var(--muted2);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s ease;
+}
+.nav-row .btn-back:hover{border-color:var(--muted);color:var(--text);}
+.nav-row .btn-main{flex:1;}
+
+/* QUESTION BLOCK */
+.q-block{margin-bottom:1.5rem;}
+.q-label{
+  font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;
+  color:var(--text);margin-bottom:0.6rem;
+}
+
+/* URGENCY CARDS */
+.urgency-card{
+  display:flex;align-items:flex-start;gap:0.85rem;
+  padding:1rem 1.1rem;background:var(--s2);border-radius:12px;
+  border:1px solid var(--border2);border-left-width:3px;
+  cursor:pointer;margin-bottom:0.6rem;
+  transition:all 0.15s ease;min-height:44px;
+}
+.urgency-card:hover{background:var(--s3);}
+.urgency-card .urg-emoji{font-size:1.4rem;line-height:1;}
+.urgency-card .urg-title{
+  font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;
+  color:var(--text);
+}
+.urgency-card .urg-sub{font-size:0.78rem;color:var(--muted2);margin-top:0.15rem;}
+
+/* LOGO */
+.logo{
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:2.8rem;
+  color:var(--text);line-height:1;letter-spacing:-0.01em;
+}
+.logo-small{
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:1.4rem;
+  color:var(--text);line-height:1;
+}
+
+/* OB HEADER */
+.ob-header{padding:1.5rem 0 1rem;}
+.ob-hint{
+  font-size:0.78rem;color:var(--muted);font-style:italic;
+  margin-top:0.5rem;
+}
+
+/* STREAK BADGE */
+#streak-wrap{
+  display:none;align-items:center;gap:0.4rem;
+  background:rgba(255,202,40,0.1);border:1px solid rgba(255,202,40,0.25);
+  color:var(--yellow);border-radius:99px;padding:0.35rem 0.85rem;
+  font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:600;
+  margin:0.75rem auto 0;width:fit-content;letter-spacing:0.04em;
+}
+
+/* PERFIL HOME */
+#perfil-home{
+  display:none;background:var(--s2);border:1px solid var(--border);
+  border-radius:10px;padding:0.9rem 1rem;margin:1rem 0;
+  display:none;
+}
+#perfil-home .perfil-row{
+  display:flex;align-items:center;justify-content:space-between;gap:0.5rem;
+}
+#perfil-texto{font-size:0.9rem;color:var(--muted2);}
+.perfil-edit-btn{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted2);border-radius:6px;padding:0.3rem 0.7rem;
+  font-size:0.75rem;cursor:pointer;font-family:'Oswald',sans-serif;
+  letter-spacing:0.04em;white-space:nowrap;
+}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:1rem 0;}
+
+/* CONDITIONAL SECTION */
+.conditional{display:none;}
+.conditional.visible{display:block;}
+
+/* S4 HEADER */
+.s4-header{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.25rem 0 1rem;
+}
+.s4-back{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted2);border-radius:8px;padding:0.5rem 0.85rem;
+  font-size:0.85rem;cursor:pointer;font-family:'Oswald',sans-serif;
+  letter-spacing:0.04em;min-height:44px;
+}
+
+/* CITACION PREVIEW */
+#citacion-preview{
+  display:none;background:var(--s3);border:1px solid var(--border2);
+  border-radius:10px;padding:1.1rem;margin:1rem 0;
+}
+#citacion-texto{
+  font-family:'DM Sans',sans-serif;font-size:0.85rem;
+  color:var(--text);white-space:pre-line;line-height:1.6;
+}
+.citacion-btns{display:flex;gap:0.5rem;margin-top:1rem;}
+.citacion-btns button{flex:1;}
+
+/* DT PAGO INPUT */
+#dt-pago-wrap{display:none;margin-top:0.5rem;}
+
+/* RESULTADO */
+#resultado-root{padding-bottom:1rem;}
+</style>
+</head>
+<body>
+
+<!-- ===================== SCREEN S0 — HOME ===================== -->
+<div class="screen" id="screen-s0">
+  <div class="wrap" style="padding-top:2.5rem;text-align:center;">
+    <div class="logo">CHARLA<span style="color:var(--accent)">.</span>TÉCNIK</div>
+    <div style="font-family:'DM Sans',sans-serif;font-weight:300;font-style:italic;
+         color:var(--muted2);margin-top:0.4rem;font-size:1rem;">
+      El staff que todo jugador merece
+    </div>
+    <div id="streak-wrap">🔥 <span id="streak-num">0</span> semanas seguidas</div>
+
+    <div id="perfil-home" style="display:none;text-align:left;margin-top:1.25rem;">
+      <div class="perfil-row">
+        <div id="perfil-texto"></div>
+        <button class="perfil-edit-btn" onclick="goScreen('ob1')">EDITAR</button>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;text-align:left;">
+      <div style="font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:600;
+           color:var(--text);margin-bottom:1rem;">
+        ¿Para cuándo necesitás prepararte?
+      </div>
+
+      <div class="urgency-card" style="border-left-color:var(--red)" onclick="setUrgencia('hoy')">
+        <div class="urg-emoji">⚡</div>
+        <div>
+          <div class="urg-title">HOY TENGO PARTIDO</div>
+          <div class="urg-sub">Preparación inmediata · Flujo rápido</div>
+        </div>
+      </div>
+      <div class="urgency-card" style="border-left-color:var(--orange)" onclick="setUrgencia('manana')">
+        <div class="urg-emoji">🌙</div>
+        <div>
+          <div class="urg-title">MAÑANA JUEGO</div>
+          <div class="urg-sub">Análisis completo</div>
+        </div>
+      </div>
+      <div class="urgency-card" style="border-left-color:var(--accent)" onclick="setUrgencia('finde')">
+        <div class="urg-emoji">⚽</div>
+        <div>
+          <div class="urg-title">ESTE FINDE</div>
+          <div class="urg-sub">Plan de la semana</div>
+        </div>
+      </div>
+      <div class="urgency-card" style="border-left-color:var(--muted)" onclick="setUrgencia('explorando')">
+        <div class="urg-emoji">👀</div>
+        <div>
+          <div class="urg-title">SOLO EXPLORANDO</div>
+          <div class="urg-sub">Sin partido próximo</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;padding-bottom:2rem;text-align:center;">
+      <button onclick="goScreen('s4')"
+        style="background:none;border:none;color:var(--muted2);font-size:0.82rem;
+        cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+        font-family:'DM Sans',sans-serif;">
+        ¿Sos DT? Generá tu citación →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN OB1 ===================== -->
+<div class="screen" id="screen-ob1">
+  <div class="wrap">
+    <div class="ob-header">
+      <div class="logo-small">CHARLA<span style="color:var(--accent)">.</span>TÉCNIK</div>
+      <div class="ob-hint">Solo la primera vez. Después de esto, 90 segundos por semana.</div>
+      <div class="progress-wrap" style="margin-top:1rem;">
+        <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-step">PASO 1 DE 3</div>
+    <div class="section-title">¿Quién sos en la cancha?</div>
+    <div style="height:1rem;"></div>
+
+    <div class="form-group">
+      <label class="form-label" for="ob1-nombre">Nombre</label>
+      <input class="form-input" id="ob1-nombre" type="text" placeholder="¿Cómo te llaman?"
+        oninput="hideErr('err-nombre')">
+      <div class="form-error" id="err-nombre">Ingresa tu nombre</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="ob1-edad">Edad</label>
+      <input class="form-input" id="ob1-edad" type="number" placeholder="Tu edad" min="14" max="65"
+        oninput="hideErr('err-edad')">
+      <div class="form-error" id="err-edad">Ingresa tu edad (14-65)</div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Posición</div>
+      <div class="chip-group" id="grp-posicion">
+        <div class="chip" data-val="portero" onclick="selectChipPerfil('posicion',this,'grp-posicion');hideErr('err-posicion')">Portero</div>
+        <div class="chip" data-val="defensa" onclick="selectChipPerfil('posicion',this,'grp-posicion');hideErr('err-posicion')">Defensa</div>
+        <div class="chip" data-val="volante" onclick="selectChipPerfil('posicion',this,'grp-posicion');hideErr('err-posicion')">Volante</div>
+        <div class="chip" data-val="delantero" onclick="selectChipPerfil('posicion',this,'grp-posicion');hideErr('err-posicion')">Delantero</div>
+      </div>
+      <div class="form-error" id="err-posicion">Selecciona tu posición</div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Nivel</div>
+      <div class="chip-group" id="grp-nivel">
+        <div class="chip" data-val="barrial" onclick="selectChipPerfil('nivel',this,'grp-nivel');hideErr('err-nivel')">Liga barrial</div>
+        <div class="chip" data-val="amateur" onclick="selectChipPerfil('nivel',this,'grp-nivel');hideErr('err-nivel')">Amateur organizado</div>
+        <div class="chip" data-val="empresa" onclick="selectChipPerfil('nivel',this,'grp-nivel');hideErr('err-nivel')">Fútbol empresa</div>
+        <div class="chip" data-val="pichanga" onclick="selectChipPerfil('nivel',this,'grp-nivel');hideErr('err-nivel')">Solo pichangas</div>
+      </div>
+      <div class="form-error" id="err-nivel">Selecciona tu nivel</div>
+    </div>
+
+    <div style="padding-bottom:2rem;">
+      <button class="btn-primary" onclick="validateOB1()">SIGUIENTE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN OB2 ===================== -->
+<div class="screen" id="screen-ob2">
+  <div class="wrap">
+    <div class="ob-header">
+      <div class="logo-small">CHARLA<span style="color:var(--accent)">.</span>TÉCNIK</div>
+      <div class="ob-hint">Solo la primera vez. Después de esto, 90 segundos por semana.</div>
+      <div class="progress-wrap" style="margin-top:1rem;">
+        <div class="progress-bar"><div class="progress-fill" style="width:66%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-step">PASO 2 DE 3</div>
+    <div class="section-title">Tu cuerpo, sin vueltas</div>
+    <div class="section-sub">Esta info la usa el médico y el kine del staff</div>
+
+    <div class="form-group">
+      <div class="form-label">Peso</div>
+      <div class="chip-group" id="grp-peso">
+        <div class="chip" data-val="menos70" onclick="selectChipPerfil('peso',this,'grp-peso');hideErr('err-peso')">Menos de 70kg</div>
+        <div class="chip" data-val="70-80" onclick="selectChipPerfil('peso',this,'grp-peso');hideErr('err-peso')">70-80kg</div>
+        <div class="chip" data-val="80-90" onclick="selectChipPerfil('peso',this,'grp-peso');hideErr('err-peso')">80-90kg</div>
+        <div class="chip" data-val="mas90" onclick="selectChipPerfil('peso',this,'grp-peso');hideErr('err-peso')">Más de 90kg</div>
+      </div>
+      <div class="form-error" id="err-peso">Selecciona tu rango de peso</div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Lesiones</div>
+      <div class="chip-group" id="grp-lesiones">
+        <div class="chip" data-val="tobillo_cronico" onclick="selectMultiPerfil('lesiones',this,'ninguna');hideErr('err-lesiones')">Tobillo crónico</div>
+        <div class="chip" data-val="rodilla_operada" onclick="selectMultiPerfil('lesiones',this,'ninguna');hideErr('err-lesiones')">Rodilla operada</div>
+        <div class="chip" data-val="isquios" onclick="selectMultiPerfil('lesiones',this,'ninguna');hideErr('err-lesiones')">Isquios frecuentes</div>
+        <div class="chip" data-val="espalda" onclick="selectMultiPerfil('lesiones',this,'ninguna');hideErr('err-lesiones')">Espalda baja</div>
+        <div class="chip" data-val="ninguna" onclick="selectMultiPerfil('lesiones',this,'ninguna');hideErr('err-lesiones')">Ninguna</div>
+      </div>
+      <div class="form-error" id="err-lesiones">Selecciona al menos una opción</div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goScreen('ob1')">←</button>
+      <button class="btn-primary btn-main" onclick="validateOB2()">SIGUIENTE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN OB3 ===================== -->
+<div class="screen" id="screen-ob3">
+  <div class="wrap">
+    <div class="ob-header">
+      <div class="logo-small">CHARLA<span style="color:var(--accent)">.</span>TÉCNIK</div>
+      <div class="ob-hint">Solo la primera vez. Después de esto, 90 segundos por semana.</div>
+      <div class="progress-wrap" style="margin-top:1rem;">
+        <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-step">PASO 3 DE 3</div>
+    <div class="section-title">Hábitos que importan</div>
+    <div class="section-sub">El staff los necesita para darte consejos reales</div>
+
+    <div class="form-group">
+      <div class="form-label">Alimentación</div>
+      <div class="chip-group" id="grp-alim">
+        <div class="chip" data-val="muybien" onclick="selectChipPerfil('alimentacion',this,'grp-alim');hideErr('err-alim')">Muy saludable 🥗</div>
+        <div class="chip" data-val="bien" onclick="selectChipPerfil('alimentacion',this,'grp-alim');hideErr('err-alim')">Bastante bien</div>
+        <div class="chip" data-val="regular" onclick="selectChipPerfil('alimentacion',this,'grp-alim');hideErr('err-alim')">Regular</div>
+        <div class="chip" data-val="mal" onclick="selectChipPerfil('alimentacion',this,'grp-alim');hideErr('err-alim')">Bastante mal 🍔</div>
+      </div>
+      <div class="form-error" id="err-alim">Selecciona una opción</div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Suplementos</div>
+      <div class="chip-group" id="grp-suple">
+        <div class="chip" data-val="creatina" onclick="selectMultiPerfil('suplementos',this,'ninguno');hideErr('err-suple')">Creatina</div>
+        <div class="chip" data-val="magnesio" onclick="selectMultiPerfil('suplementos',this,'ninguno');hideErr('err-suple')">Magnesio</div>
+        <div class="chip" data-val="proteina" onclick="selectMultiPerfil('suplementos',this,'ninguno');hideErr('err-suple')">Proteína</div>
+        <div class="chip" data-val="ninguno" onclick="selectMultiPerfil('suplementos',this,'ninguno');hideErr('err-suple')">Ninguno</div>
+      </div>
+      <div class="form-error" id="err-suple">Selecciona al menos una opción</div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">¿Fumás?</div>
+      <div class="toggle-row" id="grp-fuma">
+        <button class="toggle-btn" id="fuma-no" onclick="setFuma(false)">No</button>
+        <button class="toggle-btn" id="fuma-si" onclick="setFuma(true)">Sí</button>
+      </div>
+      <div class="form-error" id="err-fuma">Selecciona una opción</div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goScreen('ob2')">←</button>
+      <button class="btn-primary btn-main" onclick="validateOB3()">EMPEZAR →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN S1 — TU SEMANA ===================== -->
+<div class="screen" id="screen-s1">
+  <div class="wrap" style="padding-top:1.5rem;">
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="s1-progress" style="width:50%"></div>
+      </div>
+    </div>
+
+    <div class="section-title">¿Cómo llegaste?</div>
+    <div class="section-sub">Contanos cómo estuvo la semana</div>
+
+    <!-- P1: Estado físico -->
+    <div class="q-block">
+      <div class="q-label">¿Cómo te sientes físicamente?</div>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;" id="grp-estado">
+        <div class="chip" style="border-radius:10px;padding:0.75rem 1rem;background:rgba(0,230,118,0.08);justify-content:flex-start;gap:0.5rem;"
+          data-val="fresco"
+          onclick="selectChipS('estadoSemana',this,'grp-estado');hideErr('err-estado')">
+          <span>🟢</span><span style="font-family:'Oswald';font-weight:600;color:var(--accent);">Fresco</span>
+        </div>
+        <div class="chip" style="border-radius:10px;padding:0.75rem 1rem;background:rgba(255,202,40,0.08);justify-content:flex-start;gap:0.5rem;"
+          data-val="regular"
+          onclick="selectChipS('estadoSemana',this,'grp-estado');hideErr('err-estado')">
+          <span>🟡</span><span style="font-family:'Oswald';font-weight:600;color:var(--yellow);">Regular</span>
+        </div>
+        <div class="chip" style="border-radius:10px;padding:0.75rem 1rem;background:rgba(255,145,0,0.08);justify-content:flex-start;gap:0.5rem;"
+          data-val="cargado"
+          onclick="selectChipS('estadoSemana',this,'grp-estado');hideErr('err-estado')">
+          <span>🔴</span><span style="font-family:'Oswald';font-weight:600;color:var(--orange);">Cargado</span>
+        </div>
+        <div class="chip" style="border-radius:10px;padding:0.75rem 1rem;background:rgba(255,82,82,0.08);justify-content:flex-start;gap:0.5rem;"
+          data-val="destrozado"
+          onclick="selectChipS('estadoSemana',this,'grp-estado');hideErr('err-estado')">
+          <span>💀</span><span style="font-family:'Oswald';font-weight:600;color:var(--red);">Destrozado</span>
+        </div>
+      </div>
+      <div class="form-error" id="err-estado">Selecciona cómo te sientes</div>
+    </div>
+
+    <!-- P2: Sueño -->
+    <div class="q-block">
+      <div class="q-label">¿Cómo dormiste esta semana?</div>
+      <div class="chip-group" id="grp-sueno">
+        <div class="chip" data-val="bien" onclick="selectChipS('sueno',this,'grp-sueno');hideErr('err-sueno')">Bien 😴</div>
+        <div class="chip" data-val="regular" onclick="selectChipS('sueno',this,'grp-sueno');hideErr('err-sueno')">Regular 😐</div>
+        <div class="chip" data-val="mal" onclick="selectChipS('sueno',this,'grp-sueno');hideErr('err-sueno')">Mal 😵</div>
+      </div>
+      <div class="form-error" id="err-sueno">Selecciona una opción</div>
+    </div>
+
+    <!-- P3: Molestia -->
+    <div class="q-block">
+      <div class="q-label">¿Tienes alguna molestia física?</div>
+      <div class="chip-group" id="grp-molestia">
+        <div class="chip" data-val="no" onclick="selectMolestia(this,'no')">No, estoy bien ✅</div>
+        <div class="chip" data-val="leve" onclick="selectMolestia(this,'leve')">Algo leve</div>
+        <div class="chip" data-val="si" onclick="selectMolestia(this,'si')">Sí, me duele algo</div>
+      </div>
+      <div class="form-error" id="err-molestia">Selecciona una opción</div>
+
+      <div class="conditional" id="zona-condicional" style="margin-top:0.75rem;">
+        <div class="form-label" style="margin-bottom:0.5rem;">¿Qué zona te molesta?</div>
+        <div class="chip-group" id="grp-zona">
+          <div class="chip" data-val="rodilla" onclick="selectChipZona(this)">Rodilla</div>
+          <div class="chip" data-val="tobillo" onclick="selectChipZona(this)">Tobillo</div>
+          <div class="chip" data-val="isquios" onclick="selectChipZona(this)">Isquiotibiales</div>
+          <div class="chip" data-val="cadera" onclick="selectChipZona(this)">Cadera-Ingle</div>
+          <div class="chip" data-val="gemelos" onclick="selectChipZona(this)">Gemelos</div>
+          <div class="chip" data-val="espalda" onclick="selectChipZona(this)">Espalda baja</div>
+          <div class="chip" data-val="hombro" onclick="selectChipZona(this)">Hombro</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P4: Emocional (solo si urgencia !== 'hoy') -->
+    <div class="q-block" id="blq-emocional" style="display:none;">
+      <div class="q-label">¿Cómo estuvo la semana fuera de la cancha?</div>
+      <div class="chip-group" id="grp-emocional">
+        <div class="chip" data-val="tranquilo" onclick="selectChipS('estadoEmocional',this,'grp-emocional')">Tranquila 😌</div>
+        <div class="chip" data-val="estresado" onclick="selectChipS('estadoEmocional',this,'grp-emocional')">Algo estresante 😤</div>
+        <div class="chip" data-val="muydificil" onclick="selectChipS('estadoEmocional',this,'grp-emocional')">Muy difícil 😓</div>
+      </div>
+    </div>
+
+    <!-- P5: Hidratación (solo si urgencia !== 'hoy') -->
+    <div class="q-block" id="blq-hidra" style="display:none;">
+      <div class="q-label">¿Te hidrataste bien?</div>
+      <div class="chip-group" id="grp-hidra">
+        <div class="chip" data-val="bien" onclick="selectChipS('hidratacion',this,'grp-hidra')">Bien 💧</div>
+        <div class="chip" data-val="masomenos" onclick="selectChipS('hidratacion',this,'grp-hidra')">Más o menos</div>
+        <div class="chip" data-val="poco" onclick="selectChipS('hidratacion',this,'grp-hidra')">Poco</div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goScreen('s0')">←</button>
+      <button class="btn-primary btn-main" id="s1-btn-next" onclick="handleS1Next()">SIGUIENTE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN S2 — EL PARTIDO ===================== -->
+<div class="screen" id="screen-s2">
+  <div class="wrap" style="padding-top:1.5rem;">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="section-title">Cuéntanos del partido</div>
+    <div style="height:0.5rem;"></div>
+
+    <!-- P1: Superficie -->
+    <div class="q-block">
+      <div class="q-label">¿En qué cancha juegas?</div>
+      <div id="grp-sup">
+        <div class="card-select" data-val="sintetico" onclick="selectCancha(this)">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span style="font-size:1.8rem;">🏟️</span>
+            <div>
+              <div style="font-family:'Oswald';font-weight:600;color:var(--text);">Pasto sintético</div>
+              <div style="font-size:0.78rem;color:var(--muted2);">La más común en Latam</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-select" data-val="pasto" onclick="selectCancha(this)">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span style="font-size:1.8rem;">🌿</span>
+            <div>
+              <div style="font-family:'Oswald';font-weight:600;color:var(--text);">Pasto natural</div>
+              <div style="font-size:0.78rem;color:var(--muted2);">Más suave para las articulaciones</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-select" data-val="cemento" onclick="selectCancha(this)">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span style="font-size:1.8rem;">🧱</span>
+            <div>
+              <div style="font-family:'Oswald';font-weight:600;color:var(--text);">Cemento/baldosa</div>
+              <div style="font-size:0.78rem;color:var(--muted2);">Mayor impacto, más cuidado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-error" id="err-sup">Selecciona el tipo de cancha</div>
+    </div>
+
+    <!-- P2: Clima -->
+    <div class="q-block">
+      <div class="q-label">¿Cómo está el tiempo hoy?</div>
+      <div class="chip-group" id="grp-clima">
+        <div class="chip" data-val="frio" onclick="selectChipS('clima',this,'grp-clima');hideErr('err-clima')">Frío 🥶</div>
+        <div class="chip" data-val="templado" onclick="selectChipS('clima',this,'grp-clima');hideErr('err-clima')">Templado 🌤️</div>
+        <div class="chip" data-val="calor" onclick="selectChipS('clima',this,'grp-clima');hideErr('err-clima')">Calor ☀️</div>
+        <div class="chip" data-val="muchocalor" onclick="selectChipS('clima',this,'grp-clima');hideErr('err-clima')">Mucho calor 🔥</div>
+      </div>
+      <div class="form-error" id="err-clima">Selecciona el clima</div>
+    </div>
+
+    <!-- P3: Minutos esperados -->
+    <div class="q-block">
+      <div class="q-label">¿Cuánto esperas jugar?</div>
+      <div class="chip-group" id="grp-minutos">
+        <div class="chip" data-val="completo" onclick="selectChipS('minutosEsperados',this,'grp-minutos');hideErr('err-min')">Partido completo</div>
+        <div class="chip" data-val="untiempo" onclick="selectChipS('minutosEsperados',this,'grp-minutos');hideErr('err-min')">Un tiempo (~45 min)</div>
+        <div class="chip" data-val="banco" onclick="selectChipS('minutosEsperados',this,'grp-minutos');hideErr('err-min')">Entro desde el banco</div>
+        <div class="chip" data-val="nose" onclick="selectChipS('minutosEsperados',this,'grp-minutos');hideErr('err-min')">No sé, depende del DT</div>
+      </div>
+      <div class="form-error" id="err-min">Selecciona cuánto esperas jugar</div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goScreen('s1')">←</button>
+      <button class="btn-primary btn-main" onclick="handleS2Next()">VER MI STAFF →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN S3 — RESULTADO ===================== -->
+<div class="screen" id="screen-s3">
+  <div class="wrap" style="padding-top:1.5rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+      <div class="logo-small">CHARLA<span style="color:var(--accent)">.</span>TÉCNIK</div>
+    </div>
+    <div id="resultado-root"></div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN S4 — GENERADOR CITACIÓN DT ===================== -->
+<div class="screen" id="screen-s4">
+  <div class="wrap">
+    <div class="s4-header">
+      <button class="s4-back" onclick="goScreen('s0')">← Volver</button>
+      <div class="logo-small">CHARLA<span style="color:var(--accent)">.</span>TÉCNIK</div>
+    </div>
+
+    <div class="section-title">Generá tu citación</div>
+    <div class="section-sub">Lista para pegar en el grupo de WhatsApp</div>
+
+    <div class="form-group">
+      <label class="form-label" for="dt-equipo">Nombre del equipo</label>
+      <input class="form-input" id="dt-equipo" type="text" placeholder="Nombre del equipo">
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Día</div>
+      <div class="chip-group" id="grp-dt-dia">
+        <div class="chip" data-val="Sábado" onclick="selectDT('dia',this,'grp-dt-dia')">Sáb</div>
+        <div class="chip" data-val="Domingo" onclick="selectDT('dia',this,'grp-dt-dia')">Dom</div>
+        <div class="chip" data-val="Otro" onclick="selectDT('dia',this,'grp-dt-dia')">Otro</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="dt-hora">Hora</label>
+      <input class="form-input" id="dt-hora" type="text" placeholder="Ej: 10:00 AM">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="dt-cancha">Cancha</label>
+      <input class="form-input" id="dt-cancha" type="text" placeholder="Ej: Polideportivo de Maipú">
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Superficie</div>
+      <div class="chip-group" id="grp-dt-sup">
+        <div class="chip" data-val="sintetico" onclick="selectDT('sup',this,'grp-dt-sup')">Sintético</div>
+        <div class="chip" data-val="pasto" onclick="selectDT('sup',this,'grp-dt-sup')">Pasto</div>
+        <div class="chip" data-val="cemento" onclick="selectDT('sup',this,'grp-dt-sup')">Cemento</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Color de camiseta</div>
+      <div class="chip-group" id="grp-dt-color">
+        <div class="chip" data-val="blanca" onclick="selectDT('color',this,'grp-dt-color')">Blanca</div>
+        <div class="chip" data-val="negra" onclick="selectDT('color',this,'grp-dt-color')">Negra</div>
+        <div class="chip" data-val="roja" onclick="selectDT('color',this,'grp-dt-color')">Roja</div>
+        <div class="chip" data-val="verde" onclick="selectDT('color',this,'grp-dt-color')">Verde</div>
+        <div class="chip" data-val="azul" onclick="selectDT('color',this,'grp-dt-color')">Azul</div>
+        <div class="chip" data-val="amarilla" onclick="selectDT('color',this,'grp-dt-color')">Amarilla</div>
+        <div class="chip" data-val="otra" onclick="selectDT('color',this,'grp-dt-color')">Otra</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">¿Hay pago?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" id="dt-pago-no" onclick="setDTPago(false)">No</button>
+        <button class="toggle-btn" id="dt-pago-si" onclick="setDTPago(true)">Sí</button>
+      </div>
+      <div id="dt-pago-wrap">
+        <input class="form-input" id="dt-pago" type="number" placeholder="$2000" style="margin-top:0.5rem;">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="dt-limite">Límite de confirmación</label>
+      <input class="form-input" id="dt-limite" type="text" placeholder="Ej: Jueves 20:00">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="dt-extra">Mensaje extra (opcional)</label>
+      <textarea class="form-input" id="dt-extra" placeholder="Mensaje extra del DT"></textarea>
+    </div>
+
+    <button class="btn-primary" onclick="generarCitacion()" style="margin-bottom:1rem;">
+      GENERAR CITACIÓN →
+    </button>
+
+    <div id="citacion-preview">
+      <div style="font-family:'Oswald';font-size:0.65rem;font-weight:600;
+           letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);
+           margin-bottom:0.75rem;">VISTA PREVIA</div>
+      <div id="citacion-texto"></div>
+      <div class="citacion-btns">
+        <button class="btn-secondary" onclick="copiarCitacion()">COPIAR</button>
+        <button class="btn-wa" onclick="compartirCitacionWA()">ENVIAR POR WA</button>
+      </div>
+    </div>
+
+    <div style="padding-bottom:3rem;"></div>
+  </div>
+</div>
+
+<script>
+// ======================== ESTADO GLOBAL ========================
+const PERFIL = {
+  nombre:'', edad:null,
+  posicion:null,
+  nivel:null,
+  peso:null,
+  lesiones:[],
+  alimentacion:null,
+  suplementos:[],
+  fuma:null,
+};
+
+const S = {
+  urgencia:null,
+  estadoSemana:null,
+  sueno:null,
+  estadoEmocional:null,
+  molestia:null,
+  zona:[],
+  hidratacion:null,
+  superficie:null,
+  clima:null,
+  minutosEsperados:null,
+  IF:0, riesgo:'bajo', scoreForma:0, tags:[],
+};
+
+const MS = { zona:[], lesiones:[], suplementos:[] };
+
+// ======================== INIT ========================
+document.addEventListener('DOMContentLoaded', () => {
+  const guardado = cargarPerfil();
+  mostrarStreak();
+  if (!guardado || !perfilCompleto()) {
+    goScreen('ob1');
+  } else {
+    goScreen('s0');
+    mostrarPerfilHome();
+  }
+});
+
+function perfilCompleto() {
+  return PERFIL.nombre && PERFIL.edad && PERFIL.posicion &&
+         PERFIL.alimentacion !== null && PERFIL.fuma !== null;
+}
+
+function cargarPerfil() {
+  try {
+    const p = JSON.parse(localStorage.getItem('ct_perfil'));
+    if (!p) return false;
+    Object.assign(PERFIL, p);
+    return true;
+  } catch(_) { return false; }
+}
+
+function guardarPerfil() {
+  try { localStorage.setItem('ct_perfil', JSON.stringify(PERFIL)); } catch(_) {}
+}
+
+function staffDesbloqueado() {
+  return !!localStorage.getItem('ct_email');
+}
+
+function desbloquearStaff() {
+  const input = document.getElementById('unlock-email');
+  if (!input) return;
+  const val = input.value.trim().toLowerCase();
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!re.test(val)) {
+    const err = document.getElementById('unlock-err');
+    if (err) { err.style.display = 'block'; err.textContent = 'Ingresa un email válido'; }
+    return;
+  }
+  localStorage.setItem('ct_email', val);
+  // Re-render la sección de staff
+  const contenedor = document.getElementById('staff-contenedor');
+  if (contenedor) contenedor.innerHTML = renderStaffSecundario();
+}
+
+// ======================== NAVEGACIÓN ========================
+function goScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  // Ajustes por pantalla
+  if (id === 's0') {
+    mostrarStreak();
+    mostrarPerfilHome();
+  }
+  if (id === 's1') {
+    actualizarS1UI();
+  }
+}
+
+function actualizarS1UI() {
+  // Progress bar
+  const isExplo = S.urgencia === 'explorando';
+  document.getElementById('s1-progress').style.width = isExplo ? '100%' : '50%';
+
+  // Botón
+  const btn = document.getElementById('s1-btn-next');
+  if (isExplo) {
+    btn.textContent = 'VER MI STAFF →';
+  } else {
+    btn.textContent = 'SIGUIENTE →';
+  }
+
+  // Bloques opcionales
+  const esHoy = S.urgencia === 'hoy';
+  document.getElementById('blq-emocional').style.display = esHoy ? 'none' : 'block';
+  document.getElementById('blq-hidra').style.display = esHoy ? 'none' : 'block';
+}
+
+// ======================== HOME ========================
+function setUrgencia(val) {
+  S.urgencia = val;
+  goScreen('s1');
+}
+
+function mostrarStreak() {
+  try {
+    const h = JSON.parse(localStorage.getItem('ct_historial') || '[]');
+    if (h.length < 2) return;
+    document.getElementById('streak-num').textContent = h.length;
+    document.getElementById('streak-wrap').style.display = 'flex';
+  } catch(_) {}
+}
+
+function mostrarPerfilHome() {
+  const el = document.getElementById('perfil-home');
+  const tx = document.getElementById('perfil-texto');
+  if (!el || !tx) return;
+  if (!PERFIL.nombre) return;
+  const pL = {portero:'Portero',defensa:'Defensa',volante:'Volante',delantero:'Delantero'}[PERFIL.posicion] || '';
+  tx.textContent = `${PERFIL.nombre} · ${pL} · ${PERFIL.edad} años`;
+  el.style.display = 'block';
+}
+
+// ======================== CHIP HELPERS ========================
+function selectChipS(key, el, group) {
+  document.querySelectorAll('#' + group + ' .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  S[key] = el.dataset.val;
+}
+
+function selectChipPerfil(key, el, group) {
+  document.querySelectorAll('#' + group + ' .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  PERFIL[key] = el.dataset.val;
+}
+
+function selectMultiPerfil(key, el, exclusivo) {
+  const arr = PERFIL[key];
+  const val = el.dataset.val;
+  selectChipMulti(arr, val, el, exclusivo);
+}
+
+function selectChipMulti(arr, val, el, exclusivo) {
+  if (val === exclusivo) {
+    arr.length = 0;
+    arr.push(val);
+    el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    return;
+  }
+  const idx = arr.indexOf(exclusivo);
+  if (idx > -1) {
+    arr.splice(idx, 1);
+    el.parentElement.querySelector('[data-val="' + exclusivo + '"]')?.classList.remove('active');
+  }
+  const i = arr.indexOf(val);
+  if (i > -1) { arr.splice(i, 1); el.classList.remove('active'); }
+  else { arr.push(val); el.classList.add('active'); }
+}
+
+function setFuma(val) {
+  PERFIL.fuma = val;
+  hideErr('err-fuma');
+  document.getElementById('fuma-no').classList.toggle('active', val === false);
+  document.getElementById('fuma-si').classList.toggle('active', val === true);
+}
+
+// ======================== S1 HELPERS ========================
+function selectMolestia(el, val) {
+  document.querySelectorAll('#grp-molestia .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  S.molestia = val;
+  hideErr('err-molestia');
+
+  const zona = document.getElementById('zona-condicional');
+  if (val !== 'no') {
+    zona.classList.add('visible');
+  } else {
+    zona.classList.remove('visible');
+    S.zona = [];
+    document.querySelectorAll('#grp-zona .chip').forEach(c => c.classList.remove('active'));
+  }
+}
+
+function selectChipZona(el) {
+  const val = el.dataset.val;
+  const i = S.zona.indexOf(val);
+  if (i > -1) { S.zona.splice(i, 1); el.classList.remove('active'); }
+  else { S.zona.push(val); el.classList.add('active'); }
+}
+
+// ======================== S2 HELPERS ========================
+function selectCancha(el) {
+  document.querySelectorAll('#grp-sup .card-select').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  S.superficie = el.dataset.val;
+  hideErr('err-sup');
+}
+
+// ======================== VALIDACIONES ========================
+function validateOB1() {
+  let ok = true;
+  const nombre = document.getElementById('ob1-nombre')?.value.trim();
+  const edad = parseInt(document.getElementById('ob1-edad')?.value);
+  if (!nombre) { showErr('err-nombre'); ok = false; } else { PERFIL.nombre = nombre; hideErr('err-nombre'); }
+  if (!edad || edad < 14 || edad > 65) { showErr('err-edad'); ok = false; } else { PERFIL.edad = edad; hideErr('err-edad'); }
+  if (!PERFIL.posicion) { showErr('err-posicion'); ok = false; } else { hideErr('err-posicion'); }
+  if (!PERFIL.nivel) { showErr('err-nivel'); ok = false; } else { hideErr('err-nivel'); }
+  if (ok) goScreen('ob2');
+}
+
+function validateOB2() {
+  let ok = true;
+  if (!PERFIL.peso) { showErr('err-peso'); ok = false; } else { hideErr('err-peso'); }
+  if (!PERFIL.lesiones.length) { showErr('err-lesiones'); ok = false; } else { hideErr('err-lesiones'); }
+  if (ok) goScreen('ob3');
+}
+
+function validateOB3() {
+  let ok = true;
+  if (!PERFIL.alimentacion) { showErr('err-alim'); ok = false; } else { hideErr('err-alim'); }
+  if (!PERFIL.suplementos.length) { showErr('err-suple'); ok = false; } else { hideErr('err-suple'); }
+  if (PERFIL.fuma === null) { showErr('err-fuma'); ok = false; } else { hideErr('err-fuma'); }
+  if (ok) { guardarPerfil(); mostrarPerfilHome(); goScreen('s0'); }
+}
+
+function validateS1() {
+  let ok = true;
+  if (!S.estadoSemana) { showErr('err-estado'); ok = false; } else { hideErr('err-estado'); }
+  if (!S.sueno) { showErr('err-sueno'); ok = false; } else { hideErr('err-sueno'); }
+  if (!S.molestia) { showErr('err-molestia'); ok = false; } else { hideErr('err-molestia'); }
+  return ok;
+}
+
+function validateS2() {
+  let ok = true;
+  if (!S.superficie) { showErr('err-sup'); ok = false; } else { hideErr('err-sup'); }
+  if (!S.clima) { showErr('err-clima'); ok = false; } else { hideErr('err-clima'); }
+  if (!S.minutosEsperados) { showErr('err-min'); ok = false; } else { hideErr('err-min'); }
+  return ok;
+}
+
+function handleS1Next() {
+  if (!validateS1()) return;
+  if (S.urgencia === 'explorando') {
+    calcularYMostrar();
+    goScreen('s3');
+  } else {
+    goScreen('s2');
+  }
+}
+
+function handleS2Next() {
+  if (!validateS2()) return;
+  calcularYMostrar();
+  goScreen('s3');
+}
+
+// ======================== MOTOR DE CÁLCULO ========================
+function calcularYMostrar() {
+  S.IF = calcularIF();
+  S.riesgo = determinarRiesgo(S.IF);
+  S.scoreForma = calcularScore(S.IF, S.riesgo);
+  S.tags = buildTags(PERFIL, S);
+  guardarHistorial();
+  renderResultado();
+}
+
+function calcularIF() {
+  const base = {fresco:0.8,regular:3.2,cargado:6.2,destrozado:9.0}[S.estadoSemana] || 5;
+  let IF = base;
+  if (S.sueno === 'mal')                    IF += 0.8;
+  if (S.sueno === 'regular')                IF += 0.3;
+  if (S.molestia === 'si')                  IF += 0.8;
+  if (S.molestia === 'leve')                IF += 0.3;
+  if (S.hidratacion === 'poco')             IF += 0.3;
+  if (S.estadoEmocional === 'muydificil')   IF += 0.4;
+  if (S.clima === 'muchocalor')             IF += 0.5;
+  if (S.clima === 'frio')                   IF += 0.3;
+  if (S.superficie === 'cemento')           IF += 0.4;
+  if (S.superficie === 'sintetico')         IF += 0.2;
+  if (PERFIL.edad >= 40)                    IF += 0.5;
+  if (PERFIL.edad >= 50)                    IF += 0.5;
+  if (PERFIL.peso === 'mas90')              IF += 0.4;
+  if (PERFIL.fuma)                          IF += 0.5;
+  if (PERFIL.alimentacion === 'mal')        IF += 0.3;
+  // Mejora 4 — penalizaciones por posición
+  const pos = PERFIL.posicion;
+  if (S.superficie === 'cemento') {
+    if (pos === 'portero')   IF += 0.2;
+    if (pos === 'defensa')   IF += 0.4;
+    if (pos === 'volante')   IF += 0.5;
+    if (pos === 'delantero') IF += 0.3;
+  }
+  if (S.zona.includes('isquios')) {
+    if (pos === 'portero')   IF += 0.1;
+    if (pos === 'defensa')   IF += 0.4;
+    if (pos === 'volante')   IF += 0.7;
+    if (pos === 'delantero') IF += 0.5;
+  }
+  return Math.round(Math.min(IF, 10) * 10) / 10;
+}
+
+function determinarRiesgo(IF) {
+  const articular = S.zona.includes('rodilla') || S.zona.includes('tobillo');
+  const antGrave  = PERFIL.lesiones.includes('rodilla_operada') || PERFIL.lesiones.includes('tobillo_cronico');
+  if (S.molestia === 'si' && articular)   return 'alto';
+  if (S.molestia === 'si' && antGrave)    return 'alto';
+  if (S.molestia === 'si' && IF >= 5)     return 'alto';
+  if (S.molestia !== 'no' || IF >= 6)     return 'medio';
+  if (PERFIL.edad >= 38)                  return 'medio';
+  return 'bajo';
+}
+
+function calcularScore(IF, riesgo) {
+  let s = Math.round(100 - (IF / 10) * 70);
+  if (riesgo === 'alto')                    s -= 15;
+  if (riesgo === 'medio')                   s -= 5;
+  if (S.estadoEmocional === 'muydificil')   s -= 5;
+  if (S.sueno === 'mal')                    s -= 5;
+  return Math.max(10, Math.min(100, s));
+}
+
+function guardarHistorial() {
+  try {
+    const h = JSON.parse(localStorage.getItem('ct_historial') || '[]');
+    h.unshift({
+      fecha: new Date().toISOString(),
+      IF: S.IF, riesgo: S.riesgo, scoreForma: S.scoreForma,
+      posicion: PERFIL.posicion, edad: PERFIL.edad,
+      superficie: S.superficie, urgencia: S.urgencia,
+      estadoSemana: S.estadoSemana
+    });
+    if (h.length > 8) h.pop();
+    localStorage.setItem('ct_historial', JSON.stringify(h));
+  } catch(_) {}
+}
+
+// ======================== RENDER RESULTADO ========================
+function getContextoHistorico(score) {
+  try {
+    const h = JSON.parse(localStorage.getItem('ct_historial') || '[]');
+    if (h.length < 3) {
+      const posL = {portero:'Portero',defensa:'Defensa',volante:'Volante',delantero:'Delantero'}[PERFIL.posicion] || '';
+      const supL = {sintetico:'sintético',pasto:'pasto',cemento:'cemento'}[S.superficie] || '';
+      return `${posL} · ${PERFIL.edad} años${supL ? ' · Cancha ' + supL : ''}`;
+    }
+    const scores = h.map(x => x.scoreForma).filter(Boolean);
+    const pct = Math.round(scores.filter(s => s <= score).length / scores.length * 100);
+    if (score >= Math.max(...scores)) return '🏆 Tu mejor semana registrada';
+    if (score <= Math.min(...scores)) return `⚠️ Tu peor semana en ${h.length} semanas`;
+    return `Mejor que el ${pct}% de tus semanas anteriores`;
+  } catch(_) { return ''; }
+}
+
+function renderScoreHero(scoreColor, ifColor, riesgoStyles, emocion) {
+  const contexto = getContextoHistorico(S.scoreForma);
+  return `
+    <div style="text-align:center;padding:1.5rem 0 1rem">
+      <div style="font-family:'Oswald';font-size:5rem;font-weight:700;line-height:1;color:${scoreColor}">
+        ${S.scoreForma}<span style="font-size:1.2rem;color:var(--muted2)">/100</span>
+      </div>
+      <div style="font-family:'Oswald';font-size:1rem;font-weight:500;color:var(--text);margin:0.5rem 0">${emocion}</div>
+      <div style="font-size:0.78rem;color:var(--muted2)">${contexto}</div>
+      <div style="display:inline-flex;margin-top:0.75rem;padding:0.25rem 0.85rem;
+           border-radius:99px;font-family:'Oswald';font-size:0.7rem;font-weight:600;
+           letter-spacing:0.08em;text-transform:uppercase;${riesgoStyles}">
+        RIESGO ${S.riesgo.toUpperCase()}
+      </div>
+      <div style="margin-top:1rem;text-align:left">
+        <div style="font-family:'Oswald';font-size:0.65rem;color:var(--muted2);
+             letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.4rem">
+          Índice de Fatiga
+        </div>
+        <div style="font-family:'Oswald';font-size:2.5rem;font-weight:700;color:${ifColor}">
+          ${S.IF}<span style="font-size:1rem;color:var(--muted2)">/10</span>
+        </div>
+        <div style="height:6px;background:var(--border2);border-radius:99px;overflow:hidden;margin:0.5rem 0">
+          <div style="height:100%;width:${S.IF * 10}%;background:${ifColor};
+               border-radius:99px;transition:width 0.8s ease 0.2s"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="font-size:0.62rem;color:var(--muted)">Recuperado</span>
+          <span style="font-size:0.62rem;color:var(--muted)">Moderado</span>
+          <span style="font-size:0.62rem;color:var(--muted)">Cargado</span>
+          <span style="font-size:0.62rem;color:var(--muted)">Crítico</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ======================== MEJORA 1 — SISTEMA DE TAGS ========================
+function buildTags(perfil, estado) {
+  const tags = [];
+  if (estado.IF >= 7)
+    tags.push('fatiga_alta');
+  if (estado.sueno === 'mal' && estado.IF >= 5)
+    tags.push('doble_riesgo');
+  if (perfil.edad >= 40 && estado.molestia !== 'no')
+    tags.push('veterano_con_molestia');
+  if (perfil.lesiones.includes('rodilla_operada') && estado.zona.includes('rodilla'))
+    tags.push('recidiva_posible');
+  if (estado.superficie === 'cemento' && estado.zona.includes('isquios'))
+    tags.push('cemento_muscular');
+  if (perfil.fuma === true && perfil.edad >= 38 && estado.IF >= 6)
+    tags.push('recuperacion_comprometida');
+  if (estado.sueno === 'mal' && estado.estadoEmocional === 'muydificil')
+    tags.push('semana_dura_total');
+  if (perfil.edad >= 45)
+    tags.push('veterano_puro');
+  if (perfil.peso === 'mas90' && estado.clima === 'muchocalor')
+    tags.push('sobrepeso_calor');
+  if (estado.minutosEsperados === 'banco' && estado.riesgo === 'alto')
+    tags.push('banco_partido_completo');
+  return tags;
+}
+
+// ======================== MEJORA 2 — BANCO DE VARIANTES ========================
+function getSeed() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const diff = now - start;
+  const oneDay = 1000 * 60 * 60 * 24;
+  return Math.floor(diff / oneDay / 7);
+}
+
+function pickVariant(tag) {
+  const variantes = MENSAJES_BANCO[tag];
+  if (!variantes || !variantes.length) return '';
+  return variantes[getSeed() % variantes.length];
+}
+
+const MENSAJES_BANCO = {
+  fatiga_alta: [
+    'El cuerpo acumuló demasiado esta semana. El riesgo de lesión muscular sube significativamente cuando el IF supera 7. Juega, pero administra el esfuerzo y calienta el doble.',
+    'Fatiga alta detectada. Los músculos no están al 100% de capacidad de respuesta. Calentamiento largo y velocidad progresiva — nada de arrancar a full desde el primer minuto.',
+    'Con este nivel de fatiga la coordinación y los reflejos bajan. No es el día para las jugadas de máximo esfuerzo. Priorizá la inteligencia táctica sobre lo físico.',
+    'El índice de fatiga está en zona roja. Puedes jugar, pero el cuerpo necesita al menos 15 minutos de calentamiento antes de meter cualquier sprint explosivo.',
+  ],
+  doble_riesgo: [
+    'Poco sueño más fatiga alta es la combinación más peligrosa para las lesiones. Los tiempos de reacción bajan, la coordinación falla. Hoy juega con anticipación, no con explosividad.',
+    'Sueño malo y cuerpo cargado: la peor combinación. Los isquios y los tobillos son los primeros en ceder en este estado. Calentamiento obligatorio de 15 minutos mínimo.',
+    'Sin sueño el cuerpo no regeneró lo que debía. Con fatiga encima, los músculos están en déficit doble. Juega, pero sé muy inteligente con qué esfuerzos valen la pena.',
+    'Doble riesgo activo: fatiga acumulada más sueño comprometido. No te impide jugar, pero te obliga a jugar más lento y más inteligente que de costumbre.',
+  ],
+  veterano_con_molestia: [
+    'A los 40+ el cuerpo habla más fuerte que antes. Lo que antes era una molestia menor hoy puede escalar rápido. Calentá el doble de lo normal y escuchá las señales durante el partido.',
+    'La combinación edad más molestia activa requiere más respeto que a los 20. No seas héroe hoy — un partido más vale menos que cuatro semanas de recuperación.',
+    'Con más de 40 los tiempos de recuperación se duplican. Una molestia ignorada hoy puede convertirse en 3 semanas afuera. Avisale al DT cómo estás antes de entrar.',
+    'El cuerpo veterano con molestia necesita más tiempo de activación. Empezá el calentamiento 20 minutos antes que el resto y ajustá la intensidad según responde el cuerpo.',
+  ],
+  recidiva_posible: [
+    'Rodilla operada con molestia activa en la misma zona: escenario de recidiva. Evaluá si el dolor es nuevo o conocido. Si es nuevo o más intenso que de costumbre, no te expongas hoy.',
+    'Una recidiva en rodilla operada puede significar meses afuera. El dolor de hoy es una señal que no podemos ignorar — vendaje de soporte como mínimo y evaluación real antes del partido.',
+    'La rodilla operada tiene una vulnerabilidad diferente a las demás. Con molestia activa, el riesgo de re-lesión está presente aunque el dolor no sea tan intenso.',
+    'Historial de rodilla operada más molestia activa en esa zona: situación de alto riesgo. Si decidís jugar, soporte obligatorio y salida inmediata ante cualquier signo de empeoramiento.',
+  ],
+  cemento_muscular: [
+    'Cemento más molestia en isquios es la combinación más peligrosa para los sprints. Cada frenada brusca en cemento genera el doble de tensión que en pasto. Calentamiento excéntrico obligatorio.',
+    'Jugar en cemento con isquios comprometidos requiere máxima precaución. Los sprints de máxima velocidad están contraindicados hoy. Administrá la velocidad y priorizá la anticipación.',
+    'Isquios sensibles en cemento: el impacto seco de la superficie multiplica el riesgo de desgarro. Calentamiento de 15 minutos con énfasis en isquios y activación progresiva.',
+    'Cemento más isquios es la número uno en lesiones del amateur. Nada de arranques explosivos en frío. Si sientes el isquio "agarrado" en el calentamiento, no fuerces el sprint.',
+  ],
+  recuperacion_comprometida: [
+    'Tabaco más edad más fatiga alta compromete seriamente la recuperación muscular. El cuerpo tarda más en eliminar el lactato y en reparar microdesgarros. Hidratate el doble.',
+    'Esta combinación reduce la capacidad de respuesta muscular. No es el momento para esfuerzos máximos prolongados. Juega en ráfagas cortas de intensidad con recuperación entre ellas.',
+    'Con estos factores combinados la recuperación entre esfuerzos es más lenta de lo normal. Toma los descansos disponibles y no hagas esfuerzos que no sean necesarios para el juego.',
+    'La oxigenación muscular está comprometida por el tabaco. Con la fatiga encima, el cuerpo trabaja en déficit. Hidratación intensa antes del partido y calentamiento completo sin saltear pasos.',
+  ],
+  semana_dura_total: [
+    'Sueño malo más semana muy difícil afuera: el cuerpo y la mente llegaron al límite. El partido puede ser un reset — pero solo si entras con expectativas reales de lo que puedes dar hoy.',
+    'Semana agotadora en todos los frentes. Hay que decidir: ¿el partido te va a hacer bien o te va a hundir más? Solo tú sabes la respuesta.',
+    'Cuerpo y cabeza golpeados esta semana. Si juegas, que sea para disfrutarlo, no para probarte nada. El fútbol tiene que ser el descanso, no otra fuente de presión.',
+    'Semana dura total. El rendimiento físico y mental va a estar por debajo del promedio. Jugá con esa consciencia y sin juzgarte si el cuerpo no responde como esperas.',
+  ],
+  veterano_puro: [
+    'Con 45 años o más el calentamiento es la diferencia entre disfrutar el partido y salir lesionado. Mínimo 15-20 minutos de activación progresiva antes de cualquier esfuerzo máximo.',
+    'El músculo veterano necesita más tiempo para llegar a temperatura óptima. No apures el calentamiento — los primeros 15 minutos determinan cómo responde el cuerpo en los 75 restantes.',
+    'A esta edad el cuerpo funciona diferente: más técnica, más lectura, menos explosividad bruta. El calentamiento largo es la preparación para ese estilo de juego que igual gana partidos.',
+    'Los veteranos que duran en el fútbol amateur duran porque aprenden a escuchar el cuerpo. Hoy: calentamiento completo, entrada progresiva al partido y atención constante a las señales.',
+  ],
+  sobrepeso_calor: [
+    'Mucho calor más peso elevado genera una carga térmica mayor al resto del equipo. Hidratación agresiva (500ml antes de entrar), toma agua cada 15 minutos y reduce la intensidad al principio.',
+    'Con calor intenso y mayor masa corporal el corazón trabaja más duro. Tu esfuerzo percibido equivale al 115% del real. Administrate sin compararte con los demás.',
+    'Calor extremo y peso alto: riesgo de deshidratación alto. Que no te gane el orgullo — si el cuerpo pide descanso, pedilo. Es más inteligente que forzar y salir en camilla.',
+    'Esta combinación es la más exigente para el sistema cardiovascular. Prioriza la hidratación por encima de todo, reduce los sprints innecesarios y juega con mucha cabeza.',
+  ],
+  banco_partido_completo: [
+    'Entras desde el banco con riesgo alto: músculo frío más presión de rendir de golpe puede ser peligroso. Mantente en movimiento durante el partido aunque no estés jugando.',
+    'Desde el banco con el cuerpo en alerta: cuando te llamen, no arranques a máxima velocidad de entrada. Los primeros 5 minutos de tu partido son de adaptación, no de heroísmo.',
+    'Banco con riesgo alto es el peor escenario para las lesiones. Si calientas al costado, que sea calentamiento real — no tres saltos y listo. El músculo tiene que estar activo.',
+    'El jugador que entra desde el banco con fatiga acumulada tiene el doble de riesgo de lesión en los primeros 10 minutos. Calienta bien y avísale al cuerpo que viene trabajo real.',
+  ],
+};
+
+// ======================== SEÑALES CLAVE (INPUT PARA EL MÍSTER) ========================
+function getSeñalesClave(perfil, estado, tags) {
+  const zonaLabels = {rodilla:'la rodilla',tobillo:'el tobillo',isquios:'los isquiotibiales',espalda:'la espalda baja',cadera:'la cadera-ingle',gemelos:'los gemelos',hombro:'el hombro'};
+
+  // Médico
+  let medico;
+  if (tags.includes('recidiva_posible'))         medico = {nivel:'rojo',   texto:'riesgo de recidiva en rodilla operada'};
+  else if (estado.riesgo === 'alto')             medico = {nivel:'rojo',   texto:'riesgo médico alto con molestia activa'};
+  else if (tags.includes('doble_riesgo'))        medico = {nivel:'rojo',   texto:`IF ${estado.IF}/10 con sueño comprometido — déficit doble`};
+  else if (tags.includes('fatiga_alta'))         medico = {nivel:'amarillo',texto:`IF ${estado.IF}/10 — cuerpo al límite esta semana`};
+  else if (tags.includes('veterano_con_molestia'))medico= {nivel:'amarillo',texto:`${perfil.edad} años con molestia activa — requiere atención`};
+  else if (tags.includes('recuperacion_comprometida')) medico = {nivel:'amarillo',texto:'recuperación comprometida — tabaco, edad y fatiga combinados'};
+  else                                           medico = {nivel:'verde',  texto:'dentro del margen médico'};
+
+  // Kine
+  let kine;
+  if (estado.zona.length > 0) {
+    const zonaTexto = estado.zona.map(z => zonaLabels[z] || z).join(' y ');
+    kine = {nivel: tags.includes('cemento_muscular') ? 'rojo' : 'amarillo', texto:`protocolo activo para ${zonaTexto}`, zona: estado.zona[0]};
+  } else if (estado.superficie === 'cemento') {
+    kine = {nivel:'amarillo', texto:'superficie de cemento — articulaciones en alerta', zona: null};
+  } else {
+    kine = {nivel:'verde', texto:'sin alertas kinesiológicas', zona: null};
+  }
+
+  // Nutrición
+  let nutri;
+  if (tags.includes('sobrepeso_calor'))          nutri = {nivel:'rojo',   texto:'hidratación crítica — calor más peso elevado'};
+  else if (estado.hidratacion === 'poco')        nutri = {nivel:'amarillo',texto:'hidratación baja — impacta el rendimiento directamente'};
+  else if (estado.hidratacion === 'masomenos')   nutri = {nivel:'amarillo',texto:'hidratación regular — mejorable antes del partido'};
+  else                                           nutri = {nivel:'verde',  texto:'hidratación y nutrición en orden'};
+
+  // Prep físico
+  let profe;
+  if (estado.estadoSemana === 'destrozado')      profe = {nivel:'rojo',   texto:'cuerpo al límite — administración de esfuerzo obligatoria'};
+  else if (tags.includes('doble_riesgo'))        profe = {nivel:'rojo',   texto:'carga doble — piernas pesadas más sueño comprometido'};
+  else if (estado.estadoSemana === 'cargado')    profe = {nivel:'amarillo',texto:'carga acumulada — entrada progresiva al partido'};
+  else if (estado.estadoSemana === 'fresco' && estado.sueno === 'bien') profe = {nivel:'verde', texto:'condición física óptima — puede dar el 100%'};
+  else                                           profe = {nivel:'verde',  texto:'condición física dentro del margen normal'};
+
+  // Psicólogo
+  let psico;
+  if (tags.includes('semana_dura_total'))        psico = {nivel:'rojo',   texto:'semana dura total — cuerpo y mente al límite'};
+  else if (estado.estadoEmocional === 'muydificil') psico = {nivel:'amarillo',texto:'carga emocional alta afuera de la cancha'};
+  else if (estado.estadoEmocional === 'estresado' && estado.sueno === 'mal') psico = {nivel:'amarillo',texto:'estrés más poco sueño — toma de decisiones comprometida'};
+  else if (estado.estadoEmocional === 'estresado') psico = {nivel:'amarillo',texto:'tensión mental — puede convertirse en energía si se enfoca'};
+  else if (estado.sueno === 'mal')               psico = {nivel:'amarillo',texto:'sueño comprometido — reflejos más lentos de lo habitual'};
+  else                                           psico = {nivel:'verde',  texto:'cabeza alineada y lista'};
+
+  // Táctico
+  const posLabel = {portero:'bajo los tres palos',defensa:'en la línea defensiva',volante:'en el mediocampo',delantero:'en ataque'}[perfil.posicion] || 'en tu posición';
+  const supLabel = {sintetico:'en sintético',pasto:'en pasto natural',cemento:'en cemento'}[estado.superficie] || '';
+  const tactico  = {nivel:'verde', texto:`plan definido para ${posLabel}${supLabel ? ' ' + supLabel : ''}`};
+
+  return {medico, kine, nutri, profe, psico, tactico};
+}
+
+// ======================== MENSAJES ESPECIALISTAS V2 ========================
+function getMensajeMedico(perfil, estado, tags) {
+  const nombre = perfil.nombre ? perfil.nombre.split(' ')[0] : '';
+  const primerNombre = nombre ? nombre + ', ' : '';
+  const tieneZona = estado.zona.length > 0;
+  const zonaLabel = {rodilla:'la rodilla',tobillo:'el tobillo',isquios:'los isquiotibiales',espalda:'la espalda',cadera:'la cadera',gemelos:'los gemelos',hombro:'el hombro'}[estado.zona[0]] || 'la zona';
+
+  let base = '';
+  if (tags.includes('recidiva_posible')) {
+    base = `${primerNombre}${pickVariant('recidiva_posible')}`;
+  } else if (tags.includes('veterano_con_molestia')) {
+    base = pickVariant('veterano_con_molestia');
+  } else if (tags.includes('recuperacion_comprometida')) {
+    base = pickVariant('recuperacion_comprometida');
+  } else if (tags.includes('doble_riesgo')) {
+    base = pickVariant('doble_riesgo');
+  } else if (tags.includes('fatiga_alta')) {
+    base = `${primerNombre}${pickVariant('fatiga_alta')}`;
+  } else if (tags.includes('veterano_puro')) {
+    base = pickVariant('veterano_puro');
+  } else if (estado.riesgo === 'alto') {
+    const articular = estado.zona.includes('rodilla') || estado.zona.includes('tobillo');
+    base = articular
+      ? `${primerNombre}hay dolor articular activo. Si el dolor limita el movimiento, no vale jugarse hoy. Si decides salir igual, soporte articular obligatorio y avísale al DT ante cualquier empeoramiento.`
+      : `${primerNombre}la combinación de fatiga y molestia me pone en alerta. Reduce la intensidad los primeros 20 minutos y nada heroico hoy.`;
+  } else if (estado.riesgo === 'bajo' && estado.IF <= 3) {
+    base = `${primerNombre}sin alertas médicas. El cuerpo llegó bien esta semana, dentro de todos los parámetros normales.`;
+  } else {
+    base = `${primerNombre}nada que me preocupe hoy. Estás dentro de los parámetros normales para jugar.`;
+  }
+
+  let agravante = '';
+  if (!tags.includes('recuperacion_comprometida') && perfil.fuma && perfil.edad >= 38 && estado.IF >= 4) {
+    agravante = ` Con el tabaco y la edad, hidratate el doble antes del partido.`;
+  } else if (tags.includes('sobrepeso_calor')) {
+    agravante = ` El calor de hoy suma carga cardiovascular extra — toma agua antes de salir.`;
+  }
+
+  let handoff = '';
+  if (tieneZona && (estado.riesgo === 'alto' || tags.includes('recidiva_posible'))) {
+    handoff = ` Rodrigo ya tiene el protocolo para ${zonaLabel} — evalúa con él antes de salir.`;
+  } else if (tags.includes('fatiga_alta') || tags.includes('doble_riesgo')) {
+    handoff = ` El Profe ya sabe cómo administrarte hoy.`;
+  } else if (tieneZona) {
+    handoff = ` Rodrigo tiene el trabajo de ${zonaLabel} listo.`;
+  } else {
+    handoff = ` Rodrigo te confirma el calentamiento.`;
+  }
+
+  return base + agravante + handoff;
+}
+
+function getMensajeKine(perfil, estado, tags) {
+  const zona    = estado.zona;
+  const lesiones= perfil.lesiones;
+  const nombre  = perfil.nombre ? perfil.nombre.split(' ')[0] : '';
+  const tieneZona = zona.length > 0;
+
+  let base = '';
+  if (tags.includes('cemento_muscular')) {
+    base = pickVariant('cemento_muscular');
+  } else if (tags.includes('recidiva_posible')) {
+    base = `${nombre ? nombre + ', ' : ''}rodilla operada con molestia activa: vendaje de soporte antes de entrar y activación de cuádriceps más isquios (3 series). En el partido, dobla bien la rodilla en los saltos y evita cambios de dirección bruscos.`;
+  } else if (zona.includes('rodilla')) {
+    base = `Activación de cuádriceps, isquios y estabilidad rotuliana antes de salir (3 series). Dobla bien la rodilla en los saltos — ese hábito protege${lesiones.includes('rodilla_operada') ? ' especialmente con tu historial' : ''}.`;
+  } else if (zona.includes('tobillo')) {
+    const previa = lesiones.includes('tobillo_cronico');
+    base = `${previa ? nombre ? nombre + ', tu tobillo crónico más molestia activa:' : 'Tobillo crónico con molestia activa:' : 'Tobillo sensible:'} vendaje funcional o tobillera hoy, sin excusas. Pisa apoyando todo el pie.`;
+  } else if (zona.includes('isquios')) {
+    base = `${nombre ? nombre + ', ' : ''}tus isquiotibiales necesitan trabajo excéntrico antes de entrar — nada de estiramientos estáticos en frío. Si sientes el isquio "agarrado" en el calentamiento, no fuerces el sprint.`;
+  } else if (zona.includes('espalda')) {
+    base = `Activación de core antes de entrar: plancha y bird-dog al menos 3 minutos. Sin sprints sin calentamiento, y si el dolor baja hacia la pierna, sal de inmediato.`;
+  } else if (zona.includes('cadera')) {
+    base = `Cadera-ingle sensible: aperturas de cadera y trabajo de aductores antes del partido. En los cambios de dirección, pivota con el tronco rotado, no con la pierna trabada.`;
+  } else if (zona.includes('gemelos')) {
+    base = `Gemelos con molestia: calentamiento progresivo y suave — nada de arrancar a máxima velocidad. Pisa con el metatarso, no con el talón.`;
+  } else if (zona.includes('hombro')) {
+    base = `Hombro comprometido: evita las disputas físicas donde caigas sobre ese lado. Si hay contacto, protege la caída con el otro brazo.`;
+  } else if (estado.superficie === 'cemento') {
+    base = `Cemento es la superficie más dura para las articulaciones${nombre ? ', ' + nombre : ''}. Usa zapatillas con buena amortiguación, calentamiento completo de 15 minutos, y pisa apoyando el metatarso en los sprints.`;
+  } else if (lesiones.includes('rodilla_operada') || lesiones.includes('tobillo_cronico')) {
+    base = `Sin molestia activa hoy, bien. Pero los antecedentes siempre están ahí — calentamiento completo y ante la primera señal, la tomamos en serio.`;
+  } else {
+    base = `Sin molestias activas. Calentamiento articular de 8-10 minutos (tobillos, rodillas, caderas) y sales listo.`;
+  }
+
+  let agravante = '';
+  if (tags.includes('veterano_puro') && !tags.includes('cemento_muscular')) {
+    agravante = ` Con tu edad el calentamiento articular necesita 5 minutos más que el del resto — no lo cortes.`;
+  } else if (estado.superficie === 'cemento' && zona.includes('isquios') && !tags.includes('cemento_muscular')) {
+    agravante = ` En cemento tus isquiotibiales trabajan más duro en cada sprint — administra los esfuerzos máximos.`;
+  }
+
+  let handoff = '';
+  if (tieneZona && (tags.includes('cemento_muscular') || zona.includes('isquios'))) {
+    handoff = ` El Profe ya sabe que nada de sprints máximos en los primeros 15 minutos.`;
+  } else if (tieneZona) {
+    handoff = ` El Profe sabe con qué carga llegas hoy.`;
+  } else {
+    handoff = ` El Profe tiene el calentamiento listo.`;
+  }
+
+  return base + agravante + handoff;
+}
+
+function getMensajeNutricionista(perfil, estado, tags) {
+  const hidra = estado.hidratacion;
+  const alim  = perfil.alimentacion;
+  const suple = perfil.suplementos;
+  const urg   = estado.urgencia;
+  const nombre= perfil.nombre ? perfil.nombre.split(' ')[0] : '';
+
+  let base = '';
+  if (tags.includes('sobrepeso_calor')) {
+    base = pickVariant('sobrepeso_calor');
+  } else if (tags.includes('fatiga_alta') && urg !== 'explorando') {
+    base = `Con el nivel de fatiga que traes, la recuperación nutricional es parte del partido de hoy. Carbohidratos antes, proteína después, y mínimo 2 litros de agua en el día.`;
+  } else if (urg === 'hoy') {
+    if (hidra === 'poco') {
+      base = `${nombre ? nombre + ', ' : ''}llegas bajo en líquidos — eso solo ya baja el rendimiento hasta un 15%. 500ml de agua ahora mismo antes de entrar. Nada de gaseosas.`;
+    } else if (hidra === 'masomenos') {
+      base = `Hidratación regular. Toma 300-400ml de agua en la próxima hora y lleva una botella al partido. La alimentación ya no se cambia, pero la hidratación sí.`;
+    } else {
+      base = `Hidratación bien. Si tienes hambre antes de entrar, banana o tostada con miel mínimo 45 minutos antes — nada pesado.`;
+    }
+  } else if (urg === 'manana') {
+    base = hidra === 'poco'
+      ? `Esta noche: 1 litro de agua antes de dormir y cena liviana con carbohidratos (arroz, pasta, papa). Mañana desayuna 2-3 horas antes. Llegas a tiempo si empiezas ahora.`
+      : `Esta noche cena con carbohidratos simples y proteína magra. Mañana desayuna 2 horas antes del partido — avena, tostadas, fruta. Nada pesado.`;
+  } else if (urg === 'finde') {
+    base = `Tienes tiempo de hacer las cosas bien. Los dos días previos aumenta los carbohidratos y mantén la hidratación constante. El día del partido, desayuno sólido 2-3 horas antes.`;
+  } else {
+    base = alim === 'mal'
+      ? `La alimentación es donde más margen de mejora tienes, ${nombre ? nombre : 'y lo sabes'}. Tres comidas completas al día, proteína en cada una y menos ultraprocesados ya marcan diferencia en pocas semanas.`
+      : `Sin partido próximo, este es el momento para trabajar la base: 3 comidas equilibradas, proteína en cada una y 2 litros de agua diarios. El rendimiento futuro se construye ahora.`;
+  }
+
+  let agravante = '';
+  if (suple.includes('creatina') && urg !== 'explorando') {
+    agravante = ` Creatina: después del partido con proteína — ese es el momento de mayor absorción.`;
+  } else if (suple.includes('magnesio') && (estado.sueno === 'mal' || tags.includes('doble_riesgo'))) {
+    agravante = ` El magnesio por la noche mejora la calidad del sueño — con el descanso comprometido que traes, no te lo saltes.`;
+  }
+
+  let handoff = '';
+  if (hidra === 'poco' || tags.includes('sobrepeso_calor')) {
+    handoff = ` El Profe también sabe que llegas bajo — te va a pedir que tomes agua en cada corte del partido.`;
+  } else {
+    handoff = ` El Profe te dice cómo usar esa energía hoy.`;
+  }
+
+  return base + agravante + handoff;
+}
+
+function getMensajePrepFisico(perfil, estado, tags) {
+  const est  = estado.estadoSemana;
+  const sueno= estado.sueno;
+  const min  = estado.minutosEsperados;
+  const clima= estado.clima;
+  const sup  = estado.superficie;
+  const nombre = perfil ? perfil.nombre.split(' ')[0] : '';
+
+  let base = '';
+  if (est === 'destrozado') {
+    base = `${nombre ? nombre + ', ' : ''}las piernas no dan para mucho hoy, y el cuerpo no miente. Si entras, administra el esfuerzo: camina lo que puedas, sin sprints innecesarios${min === 'completo' ? ' — y avísale al Míster que quizás necesitas salir antes' : ''}. Calentamiento mínimo: 15 minutos.`;
+  } else if (est === 'cargado' && sueno === 'mal') {
+    base = `Doble carga: piernas pesadas más poco sueño. Los reflejos y la fuerza están comprometidos. Calentamiento largo (15 min mínimo), entra a media máquina los primeros 20 minutos y no te juegues en duelos físicos que no necesitas.`;
+  } else if (est === 'cargado') {
+    base = `Carga acumulada esta semana. Calentamiento progresivo de al menos 15 minutos${clima === 'frio' ? ' — con frío el músculo tarda más en activarse' : ''}. En el partido, arranca conservador los primeros 15 minutos antes de meter velocidad máxima.`;
+  } else if (clima === 'muchocalor') {
+    base = `Con este calor el rendimiento baja naturalmente para todos. Toma agua cada 15-20 minutos aunque no tengas sed, reduce la intensidad los primeros 10 minutos y no te compares con nadie en los sprints iniciales.`;
+  } else if (clima === 'frio') {
+    base = `Con frío el músculo no perdona los atajos. Calentamiento mínimo de 15 minutos con trabajo dinámico${sup === 'cemento' ? ': en cemento frío el riesgo de desgarro sube bastante' : ''}. Una vez caliente, puedes dar el 100%.`;
+  } else if (est === 'fresco' && sueno === 'bien') {
+    base = `${nombre ? nombre + ', ' : ''}llegaste en las mejores condiciones de la semana. Puedes dar el 100% desde el arranque — calentamiento estándar de 10-12 minutos y sales a todo.`;
+  } else if (sueno === 'mal') {
+    base = `El sueño comprometido afecta la fuerza y los reflejos. No es el día para ir al límite en duelos físicos. Juega con inteligencia: ahorra energía en lo que no importa para tenerla cuando sí importa.`;
+  } else {
+    base = `Estás bien para jugar. Calentamiento progresivo de 10 minutos${sup === 'cemento' ? ', un poco más largo en cemento' : ''} y listo para dar el máximo.`;
+  }
+
+  const handoff = tags && (tags.includes('semana_dura_total') || estado.estadoEmocional === 'muydificil' || estado.estadoEmocional === 'estresado' || sueno === 'mal')
+    ? ` Marco tiene la parte mental — escúchalo.`
+    : ` La parte física está cubierta. Marco tiene la suya.`;
+
+  return base + handoff;
+}
+
+function getMensajePsicologo(perfil, estado, tags) {
+  const emocional = estado.estadoEmocional;
+  const sueno     = estado.sueno;
+  const score     = estado.scoreForma;
+  const urg       = estado.urgencia;
+  const riesgo    = estado.riesgo;
+  const nombre    = perfil.nombre ? perfil.nombre.split(' ')[0] : '';
+
+  let base = '';
+  if (tags.includes('semana_dura_total')) {
+    base = pickVariant('semana_dura_total');
+  } else if (tags.includes('banco_partido_completo')) {
+    base = `Entras desde el banco con el cuerpo en alerta y eso genera presión mental. Cuando te llamen, respira hondo antes de entrar: los primeros 3 minutos son para adaptarte, no para ser héroe.`;
+  } else if (riesgo === 'alto') {
+    base = `${nombre ? nombre + ', ' : ''}entiendo que quieres jugar — siempre quieres. Pero jugar con miedo a lesionarte no te ayuda a ti ni al equipo. La decisión inteligente es también una decisión valiente.`;
+  } else if (emocional === 'muydificil') {
+    base = `${nombre ? nombre + ', ' : ''}semana muy difícil afuera. Eso pesa, y está bien reconocerlo. El partido puede ser un momento solo tuyo — deja todo del lado de afuera. Antes de entrar: tres respiraciones profundas y un objetivo concreto para hoy.`;
+  } else if (emocional === 'estresado' && sueno === 'mal') {
+    base = `Estrés más poco sueño es la combinación que más afecta la toma de decisiones. Hoy juega con anticipación: toma decisiones antes de que te presionen. Simplifica y confía en lo automático.`;
+  } else if (emocional === 'estresado') {
+    base = `El estrés puede convertirse en energía positiva o puede bloquearte. La diferencia está en el foco: antes de entrar, fíjate un objetivo concreto y simple para el partido.`;
+  } else if (sueno === 'mal') {
+    base = `Sin sueño los tiempos de decisión son más lentos. Hoy juega con anticipación: lee el juego un paso antes. Es tu mejor herramienta cuando el cuerpo está más lento.`;
+  } else if (urg === 'explorando') {
+    base = score >= 65
+      ? `Estás en modo exploración y el cuerpo está bien. Buen momento para conectar con el juego sin la presión del partido.`
+      : `Sin partido próximo, este es buen momento para evaluar honestamente cómo llegas. El análisis de hoy es la base para mejorar la próxima vez.`;
+  } else if (score >= 75) {
+    base = `${nombre ? nombre + ', ' : ''}llegaste en buen estado mental y físico. Esa confianza que sientes ahora, llévala al partido. Los primeros 5 minutos marcan el tono — arranca con presencia y sin especular.`;
+  } else if (urg === 'hoy') {
+    base = `Estás acá, eso ya dice algo. Enfócate en los primeros 5 minutos: si arrancas con intensidad y atención, el ritmo te lleva al resto.`;
+  } else {
+    base = `La cabeza está bien alineada esta semana. Confía en lo que entrenaste y en lo que ya sabes hacer.`;
+  }
+
+  let agravante = '';
+  if (tags.includes('doble_riesgo') && !tags.includes('semana_dura_total')) {
+    agravante = ` El doble impacto de fatiga y sueño comprometido también pesa mentalmente — sé compasivo contigo mismo si el rendimiento no es el esperado.`;
+  }
+
+  const handoff = riesgo === 'alto' || tags.includes('semana_dura_total')
+    ? ` Nico tiene el plan táctico para que no tengas que improvisar nada hoy.`
+    : ` La cabeza está lista. Nico ya tiene el mapa del partido.`;
+
+  return base + agravante + handoff;
+}
+
+function getMensajeAnalistaTactico(perfil, estado, tags) {
+  const pos    = perfil ? perfil.posicion : PERFIL.posicion;
+  const sup    = estado ? estado.superficie : S.superficie;
+  const min    = estado ? estado.minutosEsperados : S.minutosEsperados;
+  const est    = estado ? estado.estadoSemana : S.estadoSemana;
+  const nombre = perfil ? perfil.nombre.split(' ')[0] : '';
+  const clima  = estado ? estado.clima : S.clima;
+
+  let base = '';
+  if (pos === 'portero') {
+    if (sup === 'cemento')        base = `${nombre ? nombre + ', ' : ''}en cemento los rebotes son impredecibles — quédate en la línea en los centros y no te adelantes de más. Los tiros desde afuera aumentan porque el campo es más rápido.`;
+    else if (clima === 'muchocalor') base = `Con calor el partido tiene más cortes y el ritmo baja. Los equipos cansados tiran más de lejos — prepárate para los tiros de media distancia en los últimos 20 minutos.`;
+    else if (min === 'banco')     base = `Si entras desde el banco, los primeros 2-3 minutos son clave para agarrar el ritmo. Habla con los defensores apenas entres para ubicarte.`;
+    else                          base = `Los primeros 15 minutos son para leer el patrón de juego rival. Lo que aprendas ahí lo usas todo el partido.`;
+  } else if (pos === 'defensa') {
+    if (est === 'cargado' || est === 'destrozado') base = `Con las piernas pesadas, no vayas al uno contra uno innecesariamente. Cierra espacios con la posición, anticipa con la lectura. La inteligencia táctica compensa lo físico hoy.`;
+    else if (sup === 'sintetico') base = `En sintético la pelota corre más rápida y los delanteros rápidos se potencian. Mantén la línea alta y comunica constantemente con los del medio.`;
+    else if (sup === 'cemento')   base = `En cemento los delanteros sueltos son más peligrosos por la velocidad del juego. No te alejes de tu marca en los balones largos.`;
+    else                          base = `La comunicación constante con los mediocampistas es tu mejor herramienta hoy. La organización defensiva vale más que la velocidad individual.`;
+  } else if (pos === 'volante') {
+    if (est === 'cargado' || est === 'destrozado') base = `Con las piernas cargadas, simplifica: uno o dos toques máximo, juega de memoria. No te desgastes corriendo espacios que no necesitas.`;
+    else if (sup === 'sintetico') base = `En sintético el juego de primer toque es tu mayor ventaja — la pelota corre rápida y los espacios se abren más rápido. Dos toques máximo en las zonas de presión.`;
+    else                          base = `Controla el ritmo del partido desde el primer minuto. Cuando tienes la pelota, mira primero hacia adelante — tu instinto de buscar el pase atrás sale caro.`;
+  } else if (pos === 'delantero') {
+    if (min === 'banco')          base = `Desde el banco vas a encontrar espacios abiertos — los defensores ya van a estar cansados. En cuanto entres, pide la pelota en profundidad y no especules.`;
+    else if (sup === 'sintetico') base = `En sintético los delanteros rápidos dominan. Trabaja los espacios a la espalda de la defensa: no el giro en el área, sino la corrida en diagonal antes de recibir.`;
+    else if (est === 'cargado' || est === 'destrozado') base = `Con las piernas pesadas, ahorra energía en el esfuerzo defensivo para tenerla en los momentos de definición. Mejor tres carreras buenas que diez mediocres.`;
+    else                          base = `Moverte sin la pelota genera espacios para los demás y cansa a los defensores. Aunque no toques, tu movimiento activa a todo el equipo.`;
+  } else {
+    base = `Analiza el partido en los primeros 10 minutos antes de asumir riesgos. Las tendencias del rival se ven temprano.`;
+  }
+
+  return base + ` Eso es todo de mi parte. El Míster tiene la última palabra.`;
+}
+
+// ======================== EL MÍSTER — CIERRE NARRATIVO ========================
+function getMensajeMister(perfil, estado, tags, señales) {
+  const nombre = perfil.nombre ? perfil.nombre.split(' ')[0] : '';
+  const posL   = {portero:'al arco',defensa:'de defensa',volante:'de volante',delantero:'de delantero'}[perfil.posicion] || '';
+  const score  = estado.scoreForma;
+  const riesgo = estado.riesgo;
+  const urg    = estado.urgencia;
+
+  // Construir resumen de las señales más importantes
+  const todasLasSenales = [señales.medico, señales.kine, señales.nutri, señales.profe, señales.psico];
+  const rojas    = todasLasSenales.filter(s => s.nivel === 'rojo');
+  const amarillas= todasLasSenales.filter(s => s.nivel === 'amarillo');
+  const importantes = [...rojas, ...amarillas].slice(0, 3);
+
+  let apertura = 'Escuché a todo el staff. ';
+  if (rojas.length >= 3) {
+    apertura += `Hay tres señales rojas sobre la mesa: ${rojas.slice(0,3).map(s => s.texto).join(', ')}.`;
+  } else if (rojas.length === 2) {
+    apertura += `El staff me marcó dos señales importantes: ${rojas[0].texto} y ${rojas[1].texto}.`;
+  } else if (rojas.length === 1) {
+    apertura += `El staff me marcó una señal que no voy a ignorar: ${rojas[0].texto}.`;
+    if (amarillas.length > 0) apertura += ` También: ${amarillas[0].texto}.`;
+  } else if (amarillas.length >= 2) {
+    apertura += `El cuerpo llegó con señales: ${amarillas[0].texto} y ${amarillas[1].texto}.`;
+  } else if (amarillas.length === 1) {
+    apertura += `Hay una señal a tener en cuenta: ${amarillas[0].texto}.`;
+  } else {
+    apertura += `El staff me dio el visto bueno en todo: ${señales.medico.texto}, ${señales.profe.texto}. Eso es lo que necesitaba escuchar.`;
+  }
+
+  // Veredicto + cierre según score/riesgo
+  let veredicto = '';
+  let cierre    = '';
+
+  if (urg === 'explorando') {
+    veredicto = ` ${nombre ? nombre + ', ' : ''}no hay partido esta semana y eso también es parte del plan.`;
+    cierre    = ` Usa este análisis para llegar diferente cuando llegue el momento. ${señales.psico.nivel === 'verde' ? 'La cabeza está bien — eso construye.' : 'Trabaja lo que el staff te dijo.'}`;
+  } else if (riesgo === 'alto') {
+    veredicto = ` Con eso sobre la mesa, ${nombre ? nombre : 'escúchame'}: no te pongo hasta que no hablemos. No por castigarte — porque el próximo partido eres tú al 100%, no a medias.`;
+    cierre    = ` Un partido perdido no define la temporada. Perder tres semanas sí.`;
+  } else if (score >= 85) {
+    veredicto = ` Dicho eso, ${nombre ? nombre : 'estás'} para jugar${posL ? ' ' + posL : ''} y para hacerlo bien.`;
+    cierre    = ` Este es el estado en que los mejores partidos suceden. Los primeros 10 minutos son tuyos — aprovéchalos.`;
+  } else if (score >= 65) {
+    veredicto = ` ${nombre ? nombre + ', ' : ''}estás para jugar${posL ? ' ' + posL : ''}. No estás al 100%, pero el fútbol no espera a que estés perfecto.`;
+    cierre    = ` Los primeros 15 minutos son para entrar al partido. Después me demuestras lo que ya sé que puedes.`;
+  } else if (score >= 40) {
+    veredicto = ` ${nombre ? nombre + ', ' : ''}si quieres jugar, juegas${posL ? ' ' + posL : ''}. Pero que sea una decisión consciente: el cuerpo necesita que lo administres hoy.`;
+    cierre    = ` No te pido que lo des todo. Te pido que seas inteligente con lo que tienes.`;
+  } else {
+    veredicto = ` ${nombre ? nombre + ', ' : ''}hoy el cuerpo ganó. No es una derrota — es saber cuándo parar para poder volver bien.`;
+    cierre    = ` El próximo partido sales de titular con el tanque lleno. Hoy descansas.`;
+  }
+
+  return apertura + veredicto + cierre;
+}
+
+function renderStaffSecundario() {
+  const tags = S.tags || [];
+  const staff = [
+    { emoji:'🩺', nombre:'Dr. Herrera', rol:'MÉDICO DEPORTIVO',   color:'var(--red)',    msg: getMensajeMedico(PERFIL, S, tags)           },
+    { emoji:'🦵', nombre:'Rodrigo',     rol:'KINESIÓLOGO',         color:'var(--teal)',   msg: getMensajeKine(PERFIL, S, tags)             },
+    { emoji:'🥗', nombre:'Caro',        rol:'NUTRICIONISTA',       color:'var(--accent)', msg: getMensajeNutricionista(PERFIL, S, tags)    },
+    { emoji:'💪', nombre:'El Profe',    rol:'PREPARADOR FÍSICO',   color:'var(--orange)', msg: getMensajePrepFisico(PERFIL, S, tags)       },
+    { emoji:'🧠', nombre:'Marco',       rol:'PSICÓLOGO DEPORTIVO', color:'var(--purple)', msg: getMensajePsicologo(PERFIL, S, tags)        },
+    { emoji:'📊', nombre:'Nico',        rol:'ANALISTA TÁCTICO',    color:'var(--blue)',   msg: getMensajeAnalistaTactico(PERFIL, S, tags)  },
+  ];
+
+  if (staffDesbloqueado()) {
+    return `
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        ${staff.map(e => `
+          <div style="background:var(--s3);border-radius:12px;padding:1.1rem;
+               border-left:3px solid ${e.color}">
+            <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.75rem">
+              <div style="width:38px;height:38px;border-radius:50%;
+                   background:${e.color}18;border:1px solid ${e.color}44;
+                   display:flex;align-items:center;justify-content:center;
+                   font-size:1.1rem;flex-shrink:0">${e.emoji}</div>
+              <div>
+                <div style="font-family:'Oswald';font-size:0.9rem;font-weight:600;
+                     color:var(--text)">${e.nombre}</div>
+                <div style="font-family:'Oswald';font-size:0.58rem;font-weight:500;
+                     letter-spacing:0.08em;text-transform:uppercase;
+                     color:${e.color}">${e.rol}</div>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted2);line-height:1.6">
+              "${e.msg}"
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  // Bloqueado: preview borrosa + form email
+  const nombre = PERFIL.nombre ? PERFIL.nombre.split(' ')[0] : 'jugador';
+  return `
+    <div style="position:relative">
+      <!-- Cards borrosas de fondo -->
+      <div style="filter:blur(5px);pointer-events:none;user-select:none;
+           display:flex;flex-direction:column;gap:0.75rem;">
+        ${staff.slice(0,3).map(e => `
+          <div style="background:var(--s3);border-radius:12px;padding:1.1rem;
+               border-left:3px solid ${e.color}">
+            <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.75rem">
+              <div style="width:38px;height:38px;border-radius:50%;
+                   background:${e.color}18;border:1px solid ${e.color}44;
+                   display:flex;align-items:center;justify-content:center;
+                   font-size:1.1rem;flex-shrink:0">${e.emoji}</div>
+              <div>
+                <div style="font-family:'Oswald';font-size:0.9rem;font-weight:600;
+                     color:var(--text)">${e.nombre}</div>
+                <div style="font-family:'Oswald';font-size:0.58rem;font-weight:500;
+                     letter-spacing:0.08em;text-transform:uppercase;
+                     color:${e.color}">${e.rol}</div>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted2);line-height:1.6">
+              "${e.msg}"
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Overlay de desbloqueo -->
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;
+           background:linear-gradient(to bottom,rgba(7,9,13,0.4) 0%,rgba(7,9,13,0.97) 45%);
+           border-radius:12px;display:flex;align-items:flex-end;padding:1.25rem">
+        <div style="width:100%">
+          <div style="text-align:center;margin-bottom:1rem">
+            <div style="font-size:1.6rem;margin-bottom:0.4rem">🔒</div>
+            <div style="font-family:'Oswald';font-size:1rem;font-weight:700;
+                 color:var(--text);margin-bottom:0.3rem">
+              El staff tiene más para decirte, ${nombre}
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted2);line-height:1.5">
+              Dr. Herrera, Rodrigo, Caro, El Profe, Marco y Nico analizaron tu semana.<br>
+              Dejá tu email para leer sus reportes completos — gratis.
+            </div>
+          </div>
+          <input id="unlock-email" type="email" placeholder="tu@email.com"
+            style="width:100%;box-sizing:border-box;padding:0.8rem 1rem;
+            background:var(--s3);border:1.5px solid var(--s4);border-radius:8px;
+            color:var(--text);font-size:0.9rem;font-family:'DM Sans';
+            outline:none;margin-bottom:0.5rem"
+            onkeydown="if(event.key==='Enter')desbloquearStaff()">
+          <div id="unlock-err" style="display:none;font-size:0.75rem;
+               color:var(--red);margin-bottom:0.4rem"></div>
+          <button onclick="desbloquearStaff()"
+            style="width:100%;padding:0.85rem;background:var(--accent);
+            color:#07090d;border:none;border-radius:8px;
+            font-family:'Oswald';font-weight:700;font-size:0.95rem;
+            letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">
+            VER ANÁLISIS COMPLETO →
+          </button>
+          <div style="font-size:0.68rem;color:var(--muted2);text-align:center;
+               margin-top:0.5rem">Sin spam. Solo tu análisis semanal.</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderStaff() {
+  const tags = S.tags || [];
+  const señales = getSeñalesClave(PERFIL, S, tags);
+  const misterMsg = getMensajeMister(PERFIL, S, tags, señales);
+
+  return `
+    <div style="margin-bottom:1rem">
+
+      <!-- MÍSTER: card destacada al tope, siempre visible -->
+      <div style="background:linear-gradient(135deg,#1a1500,#0f1a0a);
+           border:1.5px solid var(--yellow);border-radius:14px;
+           padding:1.4rem;margin-bottom:1.25rem">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+          <div style="width:52px;height:52px;border-radius:50%;
+               background:var(--yellow)22;border:2px solid var(--yellow);
+               display:flex;align-items:center;justify-content:center;
+               font-size:1.5rem;flex-shrink:0">⚽</div>
+          <div>
+            <div style="font-family:'Oswald';font-size:1.1rem;font-weight:700;
+                 color:var(--text)">El Míster</div>
+            <div style="font-family:'Oswald';font-size:0.6rem;font-weight:600;
+                 letter-spacing:0.1em;text-transform:uppercase;
+                 color:var(--yellow)">VEREDICTO FINAL · DT</div>
+          </div>
+        </div>
+        <div style="font-size:0.9rem;color:var(--text);line-height:1.7;
+             font-style:italic;border-left:3px solid var(--yellow);
+             padding-left:0.85rem">
+          "${misterMsg}"
+        </div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div style="font-family:'Oswald';font-size:0.62rem;font-weight:600;
+           letter-spacing:0.12em;text-transform:uppercase;color:var(--muted2);
+           margin-bottom:0.75rem">LO QUE DIJO EL STAFF</div>
+
+      <!-- STAFF: bloqueado o desbloqueado según email -->
+      <div id="staff-contenedor">
+        ${renderStaffSecundario()}
+      </div>
+    </div>
+  `;
+}
+
+function renderCTAPro() {
+  return `
+    <div style="background:linear-gradient(135deg,#0d1a0f,#0a1520);
+         border:1px solid rgba(0,230,118,0.2);border-radius:12px;
+         padding:1.25rem;margin-bottom:0.85rem;
+         animation:fadeUp 0.4s ease 0.3s both">
+      <div style="font-family:'Oswald';font-size:0.65rem;font-weight:600;
+           letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);
+           margin-bottom:0.35rem">⚡ CHARLATÉCNIK PRO</div>
+      <div style="font-family:'Oswald';font-size:1.4rem;font-weight:600;
+           color:var(--text);margin-bottom:0.1rem">
+        $1.990<span style="font-size:0.85rem;color:var(--muted2);font-family:'DM Sans'">/mes</span>
+      </div>
+      <div style="font-size:0.72rem;color:var(--muted2);margin-bottom:1rem">
+        Menos que un café a la semana
+      </div>
+      ${['Staff con memoria de tus semanas anteriores',
+         'Mensajes que evolucionan según tu historial',
+         'Plan semanal lunes a domingo con RPE',
+         'Historial 8 semanas + gráfico de carga',
+         'Informe de temporada'].map(f => `
+        <div style="display:flex;gap:0.5rem;font-size:0.84rem;
+             color:var(--muted2);margin-bottom:0.35rem">
+          <span style="color:var(--accent);font-weight:700">✓</span>${f}
+        </div>`).join('')}
+      <a href="mailto:hola@charlatecnik.app?subject=Quiero%20ser%20Pro"
+         style="display:flex;align-items:center;justify-content:center;
+         width:100%;padding:0.85rem;background:var(--accent);color:#07090d;
+         border-radius:8px;font-family:'Oswald';font-weight:700;font-size:0.95rem;
+         letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;
+         margin-top:1rem">ACTIVAR PRO →</a>
+      <button onclick="this.parentElement.style.display='none'"
+         style="width:100%;margin-top:0.5rem;background:none;border:none;
+         font-size:0.8rem;color:var(--muted);cursor:pointer;padding:0.5rem">
+         Ahora no
+      </button>
+    </div>
+  `;
+}
+
+function renderCompartir() {
+  return `
+    <div style="background:var(--s2);border:1px solid var(--border);
+         border-radius:10px;padding:1.25rem;margin-bottom:0.85rem">
+      <div style="font-family:'Oswald';font-size:0.65rem;font-weight:600;
+           letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);
+           margin-bottom:0.6rem">Compartir</div>
+      <div style="font-size:0.83rem;color:var(--muted2);margin-bottom:0.75rem">
+        Mandá tu análisis al grupo con un tap.
+      </div>
+      <button onclick="compartirWA()"
+         style="display:flex;align-items:center;justify-content:center;
+         width:100%;padding:0.85rem;background:#25d366;color:#fff;
+         border:none;border-radius:8px;font-family:'Oswald';font-weight:600;
+         font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;
+         cursor:pointer;margin-bottom:0.5rem">
+        COMPARTIR AL GRUPO
+      </button>
+      <button onclick="recordatorioWA()"
+         style="width:100%;padding:0.75rem;background:transparent;
+         border:1px solid var(--border2);border-radius:8px;
+         font-family:'Oswald';font-size:0.85rem;color:var(--muted2);
+         cursor:pointer;letter-spacing:0.04em">
+        📅 RECORDÁRMELO PARA EL PRÓXIMO VIERNES
+      </button>
+    </div>
+  `;
+}
+
+function compartirWA() {
+  const rL = {bajo:'BAJO',medio:'MEDIO',alto:'ALTO'}[S.riesgo];
+  const pL = {portero:'Portero',defensa:'Defensa',volante:'Volante',delantero:'Delantero'}[PERFIL.posicion] || '';
+  const sL = {sintetico:'sintético',pasto:'pasto natural',cemento:'cemento'}[S.superficie] || '';
+  const txt = `⚽ *CharlaТécnik — Mi análisis pre-partido*\n\n📊 Forma: ${S.scoreForma}/100 · Riesgo ${rL}\n👤 ${pL} · ${PERFIL.edad} años${sL ? ' · Cancha ' + sL : ''}\n\n🧑‍⚕️ Los mensajes del staff disponibles en charlatecnik.app\n\n_CharlaТécnik · El staff que todo jugador merece_`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function recordatorioWA() {
+  const txt = `📅 *Acordate de hacer tu CharlaТécnik el próximo viernes antes del partido.*\n\n👉 charlatecnik.app\n\n_CharlaТécnik · El staff que todo jugador merece_`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function renderResultado() {
+  const ifColor = S.IF <= 3 ? 'var(--accent)' : S.IF <= 5 ? 'var(--yellow)' : S.IF <= 7 ? 'var(--orange)' : 'var(--red)';
+  const riesgoStyles = {
+    bajo:  'background:rgba(0,230,118,0.12);color:var(--accent);border:1px solid rgba(0,230,118,0.3)',
+    medio: 'background:rgba(255,202,40,0.12);color:var(--yellow);border:1px solid rgba(255,202,40,0.3)',
+    alto:  'background:rgba(255,82,82,0.12);color:var(--red);border:1px solid rgba(255,82,82,0.3)',
+  }[S.riesgo];
+
+  const scoreColor = S.scoreForma >= 70 ? 'var(--accent)' : S.scoreForma >= 45 ? 'var(--yellow)' : 'var(--red)';
+  const emocion = S.scoreForma >= 90 ? 'Semana perfecta. Llegas mejor que nunca.' :
+                  S.scoreForma >= 70 ? 'Buena semana. El staff tiene todo listo.' :
+                  S.scoreForma >= 50 ? 'Semana regular. El staff te explica cómo manejarlo.' :
+                  S.scoreForma >= 30 ? 'Semana difícil. El staff tiene algo importante que decirte.' :
+                                       'Cuerpo en alerta. Leé bien lo que dice el staff hoy.';
+
+  document.getElementById('resultado-root').innerHTML = `
+    ${renderScoreHero(scoreColor, ifColor, riesgoStyles, emocion)}
+    ${renderStaff()}
+    ${renderCTAPro()}
+    ${renderCompartir()}
+    <div style="padding-bottom:2rem">
+      <button onclick="resetApp()"
+         style="width:100%;padding:0.75rem;background:transparent;
+         border:1px solid var(--border2);border-radius:8px;
+         font-family:'Oswald';font-size:0.85rem;color:var(--muted2);
+         cursor:pointer;letter-spacing:0.04em">
+        ← HACER DE NUEVO
+      </button>
+    </div>
+  `;
+}
+
+// ======================== RESET ========================
+function resetApp() {
+  Object.assign(S, {
+    urgencia:null, estadoSemana:null, sueno:null, estadoEmocional:null,
+    molestia:null, zona:[], hidratacion:null, superficie:null,
+    clima:null, minutosEsperados:null, IF:0, riesgo:'bajo', scoreForma:0
+  });
+  MS.zona = [];
+  S.tags = [];
+  document.getElementById('resultado-root').innerHTML = '';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.form-error').forEach(e => e.classList.remove('visible'));
+  document.getElementById('zona-condicional').classList.remove('visible');
+  goScreen('s0');
+}
+
+// ======================== UTILS ========================
+function showErr(id) { document.getElementById(id)?.classList.add('visible'); }
+function hideErr(id) { document.getElementById(id)?.classList.remove('visible'); }
+
+// ======================== S4 — CITACIÓN DT ========================
+window._dtDia   = null;
+window._dtSup   = null;
+window._dtColor = null;
+window._dtPago  = false;
+window._citacionTxt = '';
+
+function selectDT(key, el, group) {
+  document.querySelectorAll('#' + group + ' .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  window['_dt' + key.charAt(0).toUpperCase() + key.slice(1)] = el.dataset.val;
+}
+
+function setDTPago(val) {
+  window._dtPago = val;
+  document.getElementById('dt-pago-no').classList.toggle('active', val === false);
+  document.getElementById('dt-pago-si').classList.toggle('active', val === true);
+  document.getElementById('dt-pago-wrap').style.display = val ? 'block' : 'none';
+}
+
+function generarCitacion() {
+  const equipo = document.getElementById('dt-equipo').value.trim();
+  const dia    = window._dtDia || 'Sábado';
+  const hora   = document.getElementById('dt-hora').value.trim();
+  const cancha = document.getElementById('dt-cancha').value.trim();
+  const sup    = {sintetico:'pasto sintético',pasto:'pasto natural',cemento:'cemento/baldosa'}[window._dtSup] || '';
+  const color  = window._dtColor || '';
+  const emoji  = {blanca:'⚪',negra:'⚫',roja:'🔴',verde:'🟢',azul:'🔵',amarilla:'🟡',otra:'👕'}[color] || '👕';
+  const pago   = window._dtPago ? document.getElementById('dt-pago')?.value : '';
+  const limite = document.getElementById('dt-limite').value.trim();
+  const extra  = document.getElementById('dt-extra').value.trim();
+
+  if (!equipo || !hora || !cancha) {
+    alert('Completá equipo, hora y cancha para generar la citación.');
+    return;
+  }
+
+  const txt = `⚽ *CITACIÓN — ${equipo}*\n📅 ${dia} · ${hora}\n📍 ${cancha}${sup ? ' (' + sup + ')' : ''}\n${emoji} Camiseta ${color}${pago ? '\n💰 $' + pago + ' por persona' : ''}${limite ? '\n⏰ Confirmar antes del ' + limite : ''}${extra ? '\n📢 ' + extra : ''}\n\nConfirmá tu asistencia:\n✅ *VOY*\n❌ *NO VOY*\n\n_Generado con CharlaТécnik · charlatecnik.app_`;
+
+  document.getElementById('citacion-preview').style.display = 'block';
+  document.getElementById('citacion-texto').textContent = txt;
+  window._citacionTxt = txt;
+  window.scrollTo({top: document.getElementById('citacion-preview').offsetTop - 20, behavior:'smooth'});
+}
+
+function copiarCitacion() {
+  navigator.clipboard.writeText(window._citacionTxt || '')
+    .then(() => alert('¡Copiado! Pegalo en el grupo.'))
+    .catch(() => alert('Copiá el texto manualmente.'));
+}
+
+function compartirCitacionWA() {
+  window.open('https://wa.me/?text=' + encodeURIComponent(window._citacionTxt || ''), '_blank');
+}
+</script>
+</body>
+</html>
